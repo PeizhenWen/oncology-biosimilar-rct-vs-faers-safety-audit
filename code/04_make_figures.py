@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Article 55 — final Pure Vector PDF Figure Generator (Publication Vector Figures)
+Article 55 — v4.0 Pure Vector PDF Figure Generator (Target: Drug Safety, Springer Nature Adis)
 Strict 3F+2T main layout (Figure_1..Figure_3) + 3 sequentially ordered Supplementary Figures (Figure_S1..Figure_S3).
 170.00 mm width, TrueType vector PDF (Type 3 = 0), zero background gridlines, <2.5 MB, min font >= 6.2 pt.
-Visual QA fixes applied in final:
+Visual QA fixes applied in v4.0:
   - Figure 1: directional truncation arrowheads (< / >) on clipped Pegfilgrastim/Filgrastim CIs, exact N=7,479/7,733 y-label, wider B-tag spacing.
   - Figure 2: widened Panel B xlim to 9.2 so Pegfilgrastim upper CI (7.49) never clips; accurate pooled I2 range (71%-98%) and explicit RCT reference band label.
   - Figure S1 (reordered #1): Canada staggered ITS legend moved above Panel A (0 data collision); Weber Panel B ylim raised to 27.5.
@@ -28,7 +28,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 RES_PATH = BASE_DIR / "_WORK" / "03_results" / "master_results.json"
 FIG_DIR = BASE_DIR / "_WORK" / "04_figures"
 PREV_DIR = FIG_DIR / "previews"
-SUB_FIG_DIR = BASE_DIR / "figures"
+SUB_FIG_DIR = BASE_DIR / "SUBMISSION" / "00_" / "Figure"
 for d in (FIG_DIR, PREV_DIR, SUB_FIG_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -201,11 +201,11 @@ def make_figure_1():
 def make_figure_2():
     H_IN = 126.0 * MM
     fig = plt.figure(figsize=(W_IN, H_IN))
-    gs = fig.add_gridspec(1, 2, left=0.15, right=0.975, top=0.80, bottom=0.155, wspace=0.38)
+    gs = fig.add_gridspec(1, 2, left=0.145, right=0.975, top=0.80, bottom=0.155, wspace=0.41)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     panel_tag(fig, 0.012, 0.975, "A")
-    panel_tag(fig, 0.525, 0.975, "B")
+    panel_tag(fig, 0.520, 0.975, "B")
 
     tbf = RES["tost_by_family"]
     tp = RES["tost_pooled_5fam"]
@@ -213,10 +213,13 @@ def make_figure_2():
     nd_p = RES["nocebo_deconvolution"]["pooled_5fam"]
     nd_f = RES["nocebo_deconvolution"]["by_family"]
 
-    ax_a.axvspan(0.80, 1.25, color=C_EQ_BG, alpha=0.80, zorder=0)
-    ax_a.axvline(1.0, color="#222222", lw=0.8, ls="--", zorder=1)
     y_labels_a = ["Blinded RCTs\n(Pooled SAE)"] + [FAM_LBL[f] for f in FAMS] + ["FAERS Pooled\n(I² = 71%–98%)"]
     ys_a = np.arange(len(y_labels_a))[::-1]
+    # Restrict RCT [0.80, 1.25] equivalence shading strictly to the top Blinded RCT row (never FAERS rows!)
+    ax_a.fill_betweenx([ys_a[0] - 0.42, ys_a[0] + 0.44], 0.80, 1.25, color=C_EQ_BG, alpha=0.90, zorder=0)
+    ax_a.plot([0.80, 0.80], [ys_a[0] - 0.42, ys_a[0] + 0.44], color=C_GREEN, lw=0.6, ls=":", zorder=1)
+    ax_a.plot([1.25, 1.25], [ys_a[0] - 0.42, ys_a[0] + 0.44], color=C_GREEN, lw=0.6, ls=":", zorder=1)
+    ax_a.axvline(1.0, color="#222222", lw=0.8, ls="--", zorder=1)
     ax_a.axhline(len(y_labels_a) - 1.5, color="#888888", lw=0.6, ls="-")
     ax_a.axhline(0.5, color="#888888", lw=0.6, ls="-")
 
@@ -237,7 +240,7 @@ def make_figure_2():
                               label=leg if idx_f == 0 else None)
             if idx_f == 0:
                 handles_a.append(sc)
-    handles_a.append(Patch(facecolor=C_EQ_BG, edgecolor="none", label="RCT [0.80, 1.25] ref."))
+    handles_a.append(Patch(facecolor=C_EQ_BG, edgecolor=C_GREEN, lw=0.5, ls=":", label="RCT [0.80, 1.25] band"))
 
     for ep, dy, col, mk in [("Hard_Composite", +0.15, C_NAVY, "o"), ("Death", 0.0, C_RED, "s"), ("Organ_Hard", -0.15, C_GREEN, "^")]:
         st = tp[ep]
@@ -269,18 +272,18 @@ def make_figure_2():
         yc = ys_b[idx_i]
         ax_b.plot([st["lo_hp"], st["hi_hp"]], [yc + 0.14, yc + 0.14], color=C_NAVY, lw=1.4, zorder=2)
         ax_b.scatter([st["aor_hp"]], [yc + 0.14], color=C_NAVY, marker="o", s=24, zorder=3,
-                     label="Healthcare Professional (HCP)" if idx_i == 0 else None)
+                     label="HCP (Clinician)" if idx_i == 0 else None)
         ax_b.plot([st["lo_cons"], st["hi_cons"]], [yc - 0.14, yc - 0.14], color=C_VERM, lw=1.4, zorder=2)
         ax_b.scatter([st["aor_consumer"]], [yc - 0.14], color=C_VERM, marker="D", s=24, zorder=3,
-                     label="Consumer / Patient" if idx_i == 0 else None)
+                     label="Non-HCP (Consumer/Other)" if idx_i == 0 else None)
 
     clean_log_x(ax_b, [0.5, 0.8, 1.0, 1.5, 2.5, 5.0, 8.0], ["0.5", "0.8", "1.0", "1.5", "2.5", "5.0", "8.0"])
     ax_b.set_xlim(0.45, 9.2)
     ax_b.set_yticks(ys_b)
     ax_b.set_yticklabels([x[0] for x in items_b], fontsize=6.4)
     ax_b.set_xlabel("Reporter-Stratified FAERS aROR (95% CI)", fontsize=7.1)
-    ax_b.set_title("Consumer vs. HCP Reporting Divergence (NDI)", fontsize=7.9, fontweight="bold", pad=29)
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.015), ncol=2, fontsize=6.0, frameon=False, columnspacing=0.7, handletextpad=0.35)
+    ax_b.set_title("Non-HCP vs. HCP Reporting Divergence (NDI)", fontsize=7.8, fontweight="bold", pad=29)
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), ncol=2, fontsize=6.0, frameon=False, columnspacing=0.6, handletextpad=0.35)
 
     save_fig(fig, "Figure_2", is_main=True)
 
@@ -332,12 +335,12 @@ def make_figure_3():
     ax_a.set_xticks(tick_idx)
     ax_a.set_xticklabels(tick_lbl, fontsize=6.8)
     ax_a.set_xlabel("Calendar Year (2015-Q1 to 2026-Q2)", fontsize=7.3)
-    ax_a.set_title("Descriptive Biosimilar Uptake & Report Volume", fontsize=8.0, fontweight="bold", pad=7)
+    ax_a.set_title("Biosimilar Share of Branded Reports & Volume", fontsize=7.8, fontweight="bold", pad=7)
 
     ax_b.axvspan(idx_19q1, idx_23q4, color="#EEF2F7", alpha=0.8, zorder=0)
     ax_b.plot(ts, hard_r, color=C_NAVY, lw=1.7, marker="o", ms=2.3, label="Hard Clinical Composite (%)")
     ax_b.plot(ts, dth_r, color=C_RED, lw=1.7, marker="s", ms=2.3, label="All-Cause Death Mention (%)")
-    ax_b.plot(ts, noc_r, color=C_ORANGE, lw=1.7, marker="^", ms=2.5, label="Subjective / Ineffectiveness (%)")
+    ax_b.plot(ts, noc_r, color=C_ORANGE, lw=1.7, marker="^", ms=2.5, label="Perceived Ineffectiveness (%)")
     ax_b.set_ylim(0, max(hard_r) * 1.25)
     ax_b.set_xticks(tick_idx)
     ax_b.set_xticklabels(tick_lbl, fontsize=6.8)
@@ -369,7 +372,7 @@ def make_figure_s1():
         y = y_pos[idx]
         for ep, dy, col, mk, leg in [("hard_rate_pct", +0.16, C_NAVY, "o", "Hard Composite"),
                                       ("death_rate_pct", 0.0, C_RED, "s", "All-Cause Death"),
-                                      ("nocebo_rate_pct", -0.16, C_ORANGE, "^", "Subjective / Ineff.")]:
+                                      ("nocebo_rate_pct", -0.16, C_ORANGE, "^", "Perceived Ineff.")]:
             st = sits[fk][ep]
             lo = st["level_change"] - 1.96 * st["level_se"]
             hi = st["level_change"] + 1.96 * st["level_se"]
@@ -394,7 +397,7 @@ def make_figure_s1():
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(["Yr 1\n(Launch)", "Yr 2", "Yr 3", "Yr 4", "Yr 5", "Yr 6+"], fontsize=6.3)
     ax_b.set_ylabel("Biosimilar Report Composition (%)", fontsize=7.1)
-    ax_b.set_xlabel("Years Since FDA Biosimilar Launch", fontsize=7.1)
+    ax_b.set_xlabel("Years Since First Regulatory Approval", fontsize=7.1)
     ax_b.set_title("Post-Launch Weber Reporting Trajectory (FAERS)", fontsize=7.9, fontweight="bold", pad=26)
     ax_b.legend(loc="lower center", bbox_to_anchor=(0.50, 1.015), ncol=2, fontsize=6.0, frameon=False, columnspacing=0.6, handletextpad=0.35)
 
@@ -426,7 +429,7 @@ def make_figure_s2():
     ax_a.set_ylim(0, 102)
     ax_a.set_ylabel("Brand / 4-Letter Suffix Traceability (%)", fontsize=7.2)
     ax_a.set_xlabel("Reporting Year (2015–2026-Q3)", fontsize=7.2)
-    ax_a.set_title("Ten-Year FAERS Product Traceability (N = 463,551)", fontsize=7.8, fontweight="bold", pad=30)
+    ax_a.set_title("2015–2026 FAERS Product Traceability (N = 463,551)", fontsize=7.8, fontweight="bold", pad=30)
     ax_a.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), fontsize=6.0, ncol=3, frameon=False, columnspacing=0.55, handletextpad=0.32)
 
     grid = tr["by_family"]["trastuzumab"]["tipping_point_grid"]
@@ -519,7 +522,7 @@ def make_figure_s3():
 
 
 def audit_vector_pdfs():
-    print("\n=== VECTOR PDF AUDIT (A55 final) ===")
+    print("\n=== VECTOR PDF AUDIT (A55 v4.0) ===")
     for stale in ("Figure_4.pdf", "Figure_5.pdf"):
         sp = SUB_FIG_DIR / stale
         if sp.exists():

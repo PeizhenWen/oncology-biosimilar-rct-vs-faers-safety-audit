@@ -1,0 +1,1001 @@
+{
+  "version": "v4.1_astra_arbitration",
+  "rct_mortality_sensitivities": {
+    "mortality_families": [
+      "bevacizumab",
+      "pegfilgrastim",
+      "rituximab",
+      "trastuzumab"
+    ],
+    "top3_ncts": [
+      "NCT02364999",
+      "NCT02754882",
+      "NCT03084237"
+    ],
+    "top3_deaths": 900,
+    "total_deaths": 1188,
+    "top3_logrr_precision_pct": 83.0,
+    "top3_ard_precision_pct": 2.1,
+    "risk_strata": {
+      "high_risk_ge5pct": {
+        "k_ard": 7,
+        "k_rr": 7,
+        "n_patients": 4479,
+        "n_deaths": 1146,
+        "ard": {
+          "k": 7,
+          "df": 6,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 1.307869537313044,
+          "q_knha": 0.21797825621884068,
+          "knha_truncated_at_1": true,
+          "est_pp": -0.67,
+          "est_exact": -0.0066859061162122405,
+          "se_reml": 0.010209552714135485,
+          "se_knha_raw": 0.004766650423667301,
+          "se_knha_adhoc": 0.010209552714135485,
+          "lo95_pp": -3.17,
+          "hi95_pp": 1.83,
+          "lo90_pp": -2.65,
+          "hi90_pp": 1.32,
+          "lo90_raw_knha_pp": -1.59,
+          "hi90_raw_knha_pp": 0.26,
+          "p": 0.5368346603601342,
+          "p_tost": 0.03124699209410352,
+          "p_tost_raw_knha": 0.001367699491624473,
+          "tost_equivalent": true,
+          "yi": [
+            -0.040404610679840025,
+            -0.01501659943018091,
+            -0.011706735295963833,
+            -0.010846560846560882,
+            -0.0034643709158801023,
+            0.009567004464602083,
+            -0.0031092012133468183
+          ],
+          "sei": [
+            0.03854690597692063,
+            0.029136068872496694,
+            0.0368148650444411,
+            0.03609566450296459,
+            0.021227723164799973,
+            0.0266239126719455,
+            0.019583685523525327
+          ]
+        },
+        "rr": {
+          "k": 7,
+          "df": 6,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 0.6773472677999888,
+          "q_knha": 0.11289121129999813,
+          "knha_truncated_at_1": true,
+          "est": 0.95,
+          "est_exact": 0.9533936798368066,
+          "mu_exact": -0.047727365311623554,
+          "se_reml": 0.04658336460269669,
+          "se_knha_raw": 0.015651678547988625,
+          "se_knha_adhoc": 0.04658336460269669,
+          "lo95": 0.85,
+          "hi95": 1.07,
+          "lo90": 0.87,
+          "hi90": 1.04,
+          "lo90_raw_knha": 0.92,
+          "hi90_raw_knha": 0.98,
+          "p": 0.3450920158457907,
+          "p_tost": 0.004668211218747619,
+          "p_tost_raw_knha": 1.5065883028204851e-05,
+          "tost_equivalent": true,
+          "yi": [
+            -0.09766180511412766,
+            -0.08242262048678506,
+            -0.02853075082078869,
+            -0.024398711045272976,
+            -0.04578022911883823,
+            0.1517205449739665,
+            -0.043724754178216564
+          ],
+          "sei": [
+            0.09337947562857973,
+            0.16006444031884,
+            0.08974167920752976,
+            0.08120940837763425,
+            0.28054177407476716,
+            0.4292725619271978,
+            0.275429009361474
+          ]
+        }
+      },
+      "low_risk_lt5pct": {
+        "k_ard": 8,
+        "k_rr": 7,
+        "n_patients": 3254,
+        "n_deaths": 42,
+        "ard": {
+          "k": 8,
+          "df": 7,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 3.3940418734133653,
+          "q_knha": 0.4848631247733379,
+          "knha_truncated_at_1": true,
+          "est_pp": -0.3,
+          "est_exact": -0.002974034673832928,
+          "se_reml": 0.0032834108592703108,
+          "se_knha_raw": 0.002286308380266965,
+          "se_knha_adhoc": 0.0032834108592703108,
+          "lo95_pp": -1.07,
+          "hi95_pp": 0.48,
+          "lo90_pp": -0.92,
+          "hi90_pp": 0.32,
+          "lo90_raw_knha_pp": -0.73,
+          "hi90_raw_knha_pp": 0.14,
+          "p": 0.39516107677488826,
+          "p_tost": 3.798136066211698e-05,
+          "p_tost_raw_knha": 3.5167498216275116e-06,
+          "tost_equivalent": true,
+          "yi": [
+            -0.00912719559470445,
+            -0.018905872888173775,
+            -0.003052503052503052,
+            2.589868434683517e-05,
+            0.0,
+            -0.0003605769230769218,
+            0.012418379201217803,
+            0.0062829432848408185
+          ],
+          "sei": [
+            0.005566847487817277,
+            0.024962908965602704,
+            0.009495011929480452,
+            0.007178748572083122,
+            0.0077979373781753205,
+            0.018767851022555154,
+            0.01530838809190844,
+            0.014379620592620353
+          ]
+        },
+        "rr": {
+          "k": 7,
+          "df": 6,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 3.4107951617024423,
+          "q_knha": 0.5684658602837404,
+          "knha_truncated_at_1": true,
+          "est": 0.86,
+          "est_exact": 0.8569276122112814,
+          "mu_exact": -0.15440183044977404,
+          "se_reml": 0.3220037666926709,
+          "se_knha_raw": 0.24278013349907937,
+          "se_knha_adhoc": 0.3220037666926709,
+          "lo95": 0.39,
+          "hi95": 1.88,
+          "lo90": 0.46,
+          "hi90": 1.6,
+          "lo90_raw_knha": 0.53,
+          "hi90_raw_knha": 1.37,
+          "p": 0.6485580684424674,
+          "p_tost": 0.41901048394631923,
+          "p_tost_raw_knha": 0.393290914824986,
+          "tost_equivalent": false,
+          "yi": [
+            -1.6071521971532443,
+            -0.537733076685915,
+            -0.21357410029805904,
+            0.005089069507471228,
+            -0.015504186535965199,
+            0.6804887836880218,
+            0.3924779125813533
+          ],
+          "sei": [
+            1.093356559159782,
+            0.717908675752216,
+            0.666048247967269,
+            1.410610441281254,
+            0.8069460074716021,
+            0.8586857778444377,
+            0.905729414735819
+          ]
+        }
+      },
+      "high_mort_ge10pct": {
+        "k_ard": 4,
+        "k_rr": 4,
+        "n_patients": 2826,
+        "n_deaths": 1028,
+        "ard": {
+          "k": 4,
+          "df": 3,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 0.4162003472003114,
+          "q_knha": 0.13873344906677046,
+          "knha_truncated_at_1": true,
+          "est_pp": -1.84,
+          "est_exact": -0.018426172901266732,
+          "se_reml": 0.017261054665553697,
+          "se_knha_raw": 0.006429214561812217,
+          "se_knha_adhoc": 0.017261054665553697,
+          "lo95_pp": -7.34,
+          "hi95_pp": 3.65,
+          "lo90_pp": -5.9,
+          "hi90_pp": 2.22,
+          "lo90_raw_knha_pp": -3.36,
+          "hi90_raw_knha_pp": -0.33,
+          "p": 0.3640221513907953,
+          "p_tost": 0.27526526466644,
+          "p_tost_raw_knha": 0.08482356916648646,
+          "tost_equivalent": false,
+          "yi": [
+            -0.040404610679840025,
+            -0.01501659943018091,
+            -0.011706735295963833,
+            -0.010846560846560882
+          ],
+          "sei": [
+            0.03854690597692063,
+            0.029136068872496694,
+            0.0368148650444411,
+            0.03609566450296459
+          ]
+        },
+        "rr": {
+          "k": 4,
+          "df": 3,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 0.45808570136751803,
+          "q_knha": 0.15269523378917269,
+          "knha_truncated_at_1": true,
+          "est": 0.95,
+          "est_exact": 0.9508226424278602,
+          "mu_exact": -0.05042772969902188,
+          "se_reml": 0.04825162165559812,
+          "se_knha_raw": 0.018854918280282847,
+          "se_knha_adhoc": 0.04825162165559812,
+          "lo95": 0.82,
+          "hi95": 1.11,
+          "lo90": 0.85,
+          "hi90": 1.07,
+          "lo90_raw_knha": 0.91,
+          "hi90_raw_knha": 0.99,
+          "p": 0.3727711114505265,
+          "p_tost": 0.01865004514405158,
+          "p_tost_raw_knha": 0.001375285209743687,
+          "tost_equivalent": true,
+          "yi": [
+            -0.09766180511412766,
+            -0.08242262048678506,
+            -0.02853075082078869,
+            -0.024398711045272976
+          ],
+          "sei": [
+            0.09337947562857973,
+            0.16006444031884,
+            0.08974167920752976,
+            0.08120940837763425
+          ]
+        }
+      },
+      "low_mort_lt10pct": {
+        "k_ard": 11,
+        "k_rr": 10,
+        "n_patients": 4907,
+        "n_deaths": 160,
+        "ard": {
+          "k": 11,
+          "df": 10,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 3.613837618447298,
+          "q_knha": 0.3613837618447298,
+          "knha_truncated_at_1": true,
+          "est_pp": -0.28,
+          "est_exact": -0.002809865335365281,
+          "se_reml": 0.0031782891799160776,
+          "se_knha_raw": 0.0019106349889219853,
+          "se_knha_adhoc": 0.0031782891799160776,
+          "lo95_pp": -0.99,
+          "hi95_pp": 0.43,
+          "lo90_pp": -0.86,
+          "hi90_pp": 0.3,
+          "lo90_raw_knha_pp": -0.63,
+          "hi90_raw_knha_pp": 0.07,
+          "p": 0.3974099345497012,
+          "p_tost": 3.256585153257556e-06,
+          "p_tost_raw_knha": 2.8958002284274125e-08,
+          "tost_equivalent": true,
+          "yi": [
+            -0.00912719559470445,
+            -0.018905872888173775,
+            -0.0034643709158801023,
+            0.009567004464602083,
+            -0.0031092012133468183,
+            -0.003052503052503052,
+            2.589868434683517e-05,
+            0.0,
+            -0.0003605769230769218,
+            0.012418379201217803,
+            0.0062829432848408185
+          ],
+          "sei": [
+            0.005566847487817277,
+            0.024962908965602704,
+            0.021227723164799973,
+            0.0266239126719455,
+            0.019583685523525327,
+            0.009495011929480452,
+            0.007178748572083122,
+            0.0077979373781753205,
+            0.018767851022555154,
+            0.01530838809190844,
+            0.014379620592620353
+          ]
+        },
+        "rr": {
+          "k": 10,
+          "df": 9,
+          "method": "REML+KNHA_adhoc",
+          "tau2": 0.0,
+          "i2_pct": 0.0,
+          "Q_fe": 3.7362542198083593,
+          "q_knha": 0.41513935775648436,
+          "knha_truncated_at_1": true,
+          "est": 0.96,
+          "est_exact": 0.956448361047334,
+          "mu_exact": -0.04452847896397553,
+          "se_reml": 0.1562519019134335,
+          "se_knha_raw": 0.10067514571732065,
+          "se_knha_adhoc": 0.1562519019134335,
+          "lo95": 0.67,
+          "hi95": 1.36,
+          "lo90": 0.72,
+          "hi90": 1.27,
+          "lo90_raw_knha": 0.8,
+          "hi90_raw_knha": 1.15,
+          "p": 0.7821095047549464,
+          "p_tost": 0.14124154643814193,
+          "p_tost_raw_knha": 0.05489073696793689,
+          "tost_equivalent": false,
+          "yi": [
+            -1.6071521971532443,
+            -0.537733076685915,
+            -0.04578022911883823,
+            0.1517205449739665,
+            -0.043724754178216564,
+            -0.21357410029805904,
+            0.005089069507471228,
+            -0.015504186535965199,
+            0.6804887836880218,
+            0.3924779125813533
+          ],
+          "sei": [
+            1.093356559159782,
+            0.717908675752216,
+            0.28054177407476716,
+            0.4292725619271978,
+            0.275429009361474,
+            0.666048247967269,
+            1.410610441281254,
+            0.8069460074716021,
+            0.8586857778444377,
+            0.905729414735819
+          ]
+        }
+      }
+    },
+    "ctgov_windows": {
+      "NCT03084237": "AE/SAE: to 30 d post-dose (<=14 mo); Mortality: <=36 mo",
+      "NCT02187744": "SAE: to 6 mo post-dose (TEAE: to 50 d)",
+      "NCT01989676": "AE/SAE/Death: to 70 d post-dose (max 328 wk)",
+      "NCT01901146": "Neoadjuvant pre-switch: to 30 d post-dose (<=16 wk)",
+      "NCT02472964": "AE/SAE: to 28 +/- 7 d post-dose (+ related SAE)",
+      "NCT02149524": "Not listed in CT.gov AE header (primary endpoint 24 wk; 52 wk study)",
+      "NCT01764022": "Up to 154 d",
+      "NCT01966003": "19 wk",
+      "NCT02364999": "55 wk",
+      "NCT02754882": "ICF to end of treatment (~24 mo)",
+      "NCT03296163": "Study completion (~24 mo)",
+      "NCT01763645": "6 therapy cycles",
+      "NCT03676192": "ICF to 28 d post-dose",
+      "NCT01419665": "On-treatment + 30/90 d post-discontinuation (max 30 mo)",
+      "NCT02213263": "Baseline to end of study (<=52 wk)",
+      "NCT02747043": "Day 1 to 28 wk",
+      "NCT02162771": "ICF to 30 d post-dose (median follow-up 39.9 mo)",
+      "NCT02260804": "Overall study period (median follow-up 29.2 mo)",
+      "NCT01735175": "6 mo post-last dose",
+      "NCT01516736": "4 wk post-last dose",
+      "NCT01519700": "Not listed in CT.gov AE header (continuous arms; 6 cycles)"
+    }
+  },
+  "canada_details": {
+    "concurrent_bare_death_by_family": {
+      "trastuzumab": {
+        "bio_d": 27,
+        "bio_bare": 14,
+        "orig_d": 0,
+        "orig_bare": 0,
+        "bio_bare_pct": 51.9,
+        "orig_bare_pct": 0.0
+      },
+      "bevacizumab": {
+        "bio_d": 42,
+        "bio_bare": 15,
+        "orig_d": 75,
+        "orig_bare": 48,
+        "bio_bare_pct": 35.7,
+        "orig_bare_pct": 64.0
+      },
+      "rituximab": {
+        "bio_d": 59,
+        "bio_bare": 15,
+        "orig_d": 99,
+        "orig_bare": 22,
+        "bio_bare_pct": 25.4,
+        "orig_bare_pct": 22.2
+      },
+      "pegfilgrastim": {
+        "bio_d": 236,
+        "bio_bare": 179,
+        "orig_d": 11,
+        "orig_bare": 6,
+        "bio_bare_pct": 75.8,
+        "orig_bare_pct": 54.5
+      },
+      "filgrastim": {
+        "bio_d": 647,
+        "bio_bare": 474,
+        "orig_d": 26,
+        "orig_bare": 2,
+        "bio_bare_pct": 73.3,
+        "orig_bare_pct": 7.7
+      }
+    },
+    "pegfilgrastim_temporal": {
+      "pre_2020q2_n": 310,
+      "pre_2020q2_deaths": 27,
+      "pre_2020q2_bare_deaths": 21,
+      "pre_2020q2_death_pct": 8.7,
+      "post_2020q2_n": 865,
+      "post_2020q2_deaths": 245,
+      "post_2020q2_bare_deaths": 179,
+      "post_2020q2_death_pct": 28.3,
+      "post_2020q2_bare_share_pct": 73.1
+    },
+    "hard_composite_2015_2017_median_pct": 29.2,
+    "hard_composite_2015_2017_range_pct": [
+      24.1,
+      34.9
+    ],
+    "hard_composite_2023_2026_median_pct": 46.2,
+    "hard_composite_2023_2026_range_pct": [
+      38.4,
+      52.0
+    ],
+    "death_2024_2026_range_pct": [
+      13.7,
+      22.1
+    ]
+  },
+  "faers_sensitivities": {
+    "exact_flow": {
+      "raw": 236974,
+      "stage1": 232699,
+      "out_of_window": 0,
+      "exact_composite_dups": 21056,
+      "xm_demo_dups": 60211,
+      "xm_start_dups": 679,
+      "stage23_total_dups": 81946,
+      "n_mederr": 33228,
+      "n_dev": 4721,
+      "n_adc": 2690,
+      "n_statin": 68,
+      "n_nosus": 268,
+      "cases_with_hits": 109778,
+      "multi_fam_cases": 2150,
+      "extra_rows": 2218,
+      "n_dual_rows": 496,
+      "all_ind_rows": 111500,
+      "all_ind_unique_cases": 109319,
+      "all_yr_onc_rows": 98824,
+      "all_yr_onc_unique_cases": 96654,
+      "primary_rows": 73331,
+      "primary_unique_cases": 72084,
+      "primary_multifam_extra_rows": 1247
+    },
+    "geography": {
+      "us_n": 34359,
+      "us_pct": 46.9,
+      "top_countries": [
+        [
+          "US",
+          34359
+        ],
+        [
+          "JP",
+          8271
+        ],
+        [
+          "CN",
+          6036
+        ],
+        [
+          "CA",
+          4234
+        ],
+        [
+          "FR",
+          3629
+        ],
+        [
+          "DE",
+          2100
+        ]
+      ]
+    },
+    "indication_breakdown": {
+      "confirmed_onc_n": 41671,
+      "mixed_onc_non_n": 151,
+      "confirmed_or_mixed_pct": 57.0,
+      "other_unknown_n": 22201,
+      "other_unknown_pct": 30.3,
+      "missing_n": 9308,
+      "missing_pct": 12.7,
+      "bare_death_share_by_indcat": {
+        "confirmed_onc": 25.8,
+        "missing": 53.6,
+        "mixed_onc_non": 30.8,
+        "other_unknown": 44.7
+      }
+    },
+    "reporter_qualification": {
+      "hcp_n": 51503,
+      "hcp_pct": 70.2,
+      "consumer_n": 18644,
+      "consumer_pct": 25.4,
+      "lawyer_n": 2133,
+      "lawyer_pct": 2.9,
+      "missing_n": 1051,
+      "missing_pct": 1.4
+    },
+    "pooled_bare_death_share": {
+      "bio_bare": 817,
+      "bio_deaths": 1709,
+      "bio_pct": 47.8,
+      "orig_bare": 2120,
+      "orig_deaths": 7082,
+      "orig_pct": 29.9
+    },
+    "sensitivities": {
+      "cluster_robust_primary_death_ndi": {
+        "ndi": 1.39,
+        "lo95": 1.22,
+        "hi95": 1.57,
+        "se": 0.0648,
+        "p": 4.797899120253318e-07
+      },
+      "flexible_fam_x_bio_cons_death_ndi_cluster": {
+        "ndi": 1.77,
+        "lo95": 1.53,
+        "hi95": 2.04,
+        "se": 0.0726,
+        "p": 4.420340625224109e-15
+      },
+      "flexible_fam_x_bio_cons_hc_ndi_cluster": {
+        "ndi": 1.48,
+        "lo95": 1.32,
+        "hi95": 1.66,
+        "se": 0.0594,
+        "p": 4.1564721457302576e-11
+      },
+      "flexible_fam_x_bio_cons_organ_ndi_cluster": {
+        "ndi": 0.87,
+        "lo95": 0.68,
+        "hi95": 1.12,
+        "se": 0.1258,
+        "p": 0.28692577603611125
+      },
+      "dl_meta_5fam_death_ndi": {
+        "est": 1.71,
+        "lo95": 1.48,
+        "hi95": 1.98,
+        "i2_pct": 0.0
+      },
+      "pure_hcp_vs_consumer_death_ndi": {
+        "ndi": 1.23,
+        "lo95": 1.08,
+        "hi95": 1.4,
+        "se": 0.0681,
+        "p": 0.002413659809347244
+      },
+      "pure_hcp_vs_consumer_flexible_death_ndi": {
+        "ndi": 1.69,
+        "lo95": 1.45,
+        "hi95": 1.96,
+        "se": 0.0761,
+        "p": 6.789328391131225e-12
+      },
+      "pure_hcp_vs_consumer_n": 70147,
+      "less_aggressive_dedup_stage12": {
+        "n_rows": 87250,
+        "n_bio": 15884,
+        "n_orig": 71366,
+        "hard_composite": {
+          "est": 1.3,
+          "lo95": 0.79,
+          "hi95": 2.13,
+          "i2_pct": 99.0
+        },
+        "death": {
+          "est": 1.31,
+          "lo95": 0.65,
+          "hi95": 2.65,
+          "i2_pct": 99.2
+        },
+        "organ_hard": {
+          "est": 0.81,
+          "lo95": 0.66,
+          "hi95": 1.0,
+          "i2_pct": 83.6
+        },
+        "death_ndi": {
+          "ndi": 1.73,
+          "lo95": 1.55,
+          "hi95": 1.93,
+          "se": 0.0552,
+          "p": 3.986158419102113e-23
+        }
+      },
+      "confirmed_oncology_only": {
+        "n_rows": 41822,
+        "n_bio": 5452,
+        "n_orig": 36370,
+        "hard_composite": {
+          "est": 1.15,
+          "lo95": 0.71,
+          "hi95": 1.85,
+          "i2_pct": 97.4
+        },
+        "death": {
+          "est": 1.1,
+          "lo95": 0.62,
+          "hi95": 1.97,
+          "i2_pct": 96.9
+        },
+        "organ_hard": {
+          "est": 0.84,
+          "lo95": 0.6,
+          "hi95": 1.18,
+          "i2_pct": 88.2
+        },
+        "death_ndi": {
+          "ndi": 1.06,
+          "lo95": 0.86,
+          "hi95": 1.32,
+          "se": 0.1095,
+          "p": 0.5660272541456405
+        },
+        "flexible_death_ndi": {
+          "ndi": 1.35,
+          "lo95": 1.07,
+          "hi95": 1.71,
+          "se": 0.1201,
+          "p": 0.011816422721143574
+        }
+      },
+      "strict_2019_mab_overlap": {
+        "n_rows": 65484,
+        "death_ndi": {
+          "ndi": 1.3,
+          "lo95": 1.14,
+          "hi95": 1.47,
+          "se": 0.0655,
+          "p": 7.41180682109457e-05
+        },
+        "flexible_death_ndi": {
+          "ndi": 1.69,
+          "lo95": 1.46,
+          "hi95": 1.94,
+          "se": 0.0726,
+          "p": 6.09360971744067e-13
+        }
+      }
+    },
+    "weber_family_breakdown": {
+      "total_bio_rows": 12652,
+      "by_family": {
+        "trastuzumab": {
+          "total_n": 1642,
+          "yr1_n": 85,
+          "yr1_anaph": 22,
+          "yr1_anaph_pct": 25.9,
+          "yr6p_n": 641,
+          "yr6p_anaph": 62,
+          "yr6p_anaph_pct": 9.7
+        },
+        "bevacizumab": {
+          "total_n": 2571,
+          "yr1_n": 26,
+          "yr1_anaph": 3,
+          "yr1_anaph_pct": 11.5,
+          "yr6p_n": 1544,
+          "yr6p_anaph": 25,
+          "yr6p_anaph_pct": 1.6
+        },
+        "rituximab": {
+          "total_n": 2161,
+          "yr1_n": 48,
+          "yr1_anaph": 3,
+          "yr1_anaph_pct": 6.2,
+          "yr6p_n": 913,
+          "yr6p_anaph": 110,
+          "yr6p_anaph_pct": 12.0
+        },
+        "pegfilgrastim": {
+          "total_n": 1267,
+          "yr1_n": 19,
+          "yr1_anaph": 1,
+          "yr1_anaph_pct": 5.3,
+          "yr6p_n": 480,
+          "yr6p_anaph": 18,
+          "yr6p_anaph_pct": 3.8
+        },
+        "filgrastim": {
+          "total_n": 5011,
+          "yr1_n": 177,
+          "yr1_anaph": 5,
+          "yr1_anaph_pct": 2.8,
+          "yr6p_n": 2852,
+          "yr6p_anaph": 80,
+          "yr6p_anaph_pct": 2.8
+        }
+      }
+    },
+    "negative_controls_audit": {
+      "kept_26": [
+        {
+          "pt": "fall",
+          "aor": 0.81,
+          "lo95": 0.65,
+          "hi95": 1.01,
+          "p": 0.0637
+        },
+        {
+          "pt": "cataract",
+          "aor": 0.74,
+          "lo95": 0.5,
+          "hi95": 1.09,
+          "p": 0.124
+        },
+        {
+          "pt": "constipation",
+          "aor": 0.7,
+          "lo95": 0.58,
+          "hi95": 0.85,
+          "p": 0.0002
+        },
+        {
+          "pt": "insomnia",
+          "aor": 0.63,
+          "lo95": 0.48,
+          "hi95": 0.84,
+          "p": 0.0014
+        },
+        {
+          "pt": "dry eye",
+          "aor": 0.55,
+          "lo95": 0.33,
+          "hi95": 0.94,
+          "p": 0.0277
+        },
+        {
+          "pt": "tinnitus",
+          "aor": 0.44,
+          "lo95": 0.19,
+          "hi95": 0.99,
+          "p": 0.0477
+        },
+        {
+          "pt": "contusion",
+          "aor": 0.5,
+          "lo95": 0.34,
+          "hi95": 0.74,
+          "p": 0.0005
+        },
+        {
+          "pt": "toothache",
+          "aor": 1.22,
+          "lo95": 0.62,
+          "hi95": 2.38,
+          "p": 0.5655
+        },
+        {
+          "pt": "seasonal allergy",
+          "aor": 2.35,
+          "lo95": 1.33,
+          "hi95": 4.15,
+          "p": 0.0032
+        },
+        {
+          "pt": "haemorrhoids",
+          "aor": 1.09,
+          "lo95": 0.56,
+          "hi95": 2.11,
+          "p": 0.7994
+        },
+        {
+          "pt": "osteoarthritis",
+          "aor": 0.4,
+          "lo95": 0.21,
+          "hi95": 0.78,
+          "p": 0.0076
+        },
+        {
+          "pt": "cholelithiasis",
+          "aor": 0.84,
+          "lo95": 0.41,
+          "hi95": 1.7,
+          "p": 0.6211
+        },
+        {
+          "pt": "nephrolithiasis",
+          "aor": 0.63,
+          "lo95": 0.35,
+          "hi95": 1.16,
+          "p": 0.1377
+        },
+        {
+          "pt": "benign prostatic hyperplasia",
+          "aor": 0.33,
+          "lo95": 0.11,
+          "hi95": 1.0,
+          "p": 0.0495
+        },
+        {
+          "pt": "varicose vein",
+          "aor": 1.49,
+          "lo95": 0.62,
+          "hi95": 3.57,
+          "p": 0.3734
+        },
+        {
+          "pt": "onychomycosis",
+          "aor": 2.44,
+          "lo95": 0.67,
+          "hi95": 8.9,
+          "p": 0.1763
+        },
+        {
+          "pt": "conjunctivitis",
+          "aor": 0.8,
+          "lo95": 0.35,
+          "hi95": 1.79,
+          "p": 0.5822
+        },
+        {
+          "pt": "epistaxis",
+          "aor": 1.16,
+          "lo95": 0.91,
+          "hi95": 1.47,
+          "p": 0.2372
+        },
+        {
+          "pt": "muscle spasms",
+          "aor": 0.82,
+          "lo95": 0.62,
+          "hi95": 1.09,
+          "p": 0.1681
+        },
+        {
+          "pt": "pruritus",
+          "aor": 1.36,
+          "lo95": 1.16,
+          "hi95": 1.59,
+          "p": 0.0001
+        },
+        {
+          "pt": "rhinorrhoea",
+          "aor": 0.8,
+          "lo95": 0.52,
+          "hi95": 1.21,
+          "p": 0.2911
+        },
+        {
+          "pt": "sinusitis",
+          "aor": 0.61,
+          "lo95": 0.43,
+          "hi95": 0.86,
+          "p": 0.0053
+        },
+        {
+          "pt": "nasopharyngitis",
+          "aor": 0.86,
+          "lo95": 0.66,
+          "hi95": 1.1,
+          "p": 0.2244
+        },
+        {
+          "pt": "urinary tract infection",
+          "aor": 0.92,
+          "lo95": 0.74,
+          "hi95": 1.14,
+          "p": 0.442
+        },
+        {
+          "pt": "gastrooesophageal reflux disease",
+          "aor": 0.69,
+          "lo95": 0.43,
+          "hi95": 1.1,
+          "p": 0.1163
+        },
+        {
+          "pt": "hypercholesterolaemia",
+          "aor": 2.71,
+          "lo95": 1.19,
+          "hi95": 6.18,
+          "p": 0.018
+        }
+      ],
+      "dropped_4": [
+        "inguinal hernia",
+        "presbyopia",
+        "seborrhoeic dermatitis",
+        "cerumen impaction"
+      ],
+      "loo_calibrated_fp_n": 2,
+      "loo_calibrated_fp_pct": 7.7
+    },
+    "tipping_point_baselines": {
+      "trastuzumab": {
+        "nb": 1642,
+        "eb": 103,
+        "no": 13940,
+        "eo": 774,
+        "unatt": 23594,
+        "u_rate_pct": 19.3
+      },
+      "bevacizumab": {
+        "nb": 2571,
+        "eb": 262,
+        "no": 18310,
+        "eo": 3733,
+        "unatt": 45826,
+        "u_rate_pct": 26.1
+      },
+      "rituximab": {
+        "nb": 2161,
+        "eb": 236,
+        "no": 14205,
+        "eo": 1320,
+        "unatt": 132631,
+        "u_rate_pct": 22.9
+      },
+      "pegfilgrastim": {
+        "nb": 1267,
+        "eb": 280,
+        "no": 9180,
+        "eo": 515,
+        "unatt": 9581,
+        "u_rate_pct": 27.4
+      },
+      "filgrastim": {
+        "nb": 5116,
+        "eb": 828,
+        "no": 4939,
+        "eo": 740,
+        "unatt": 15741,
+        "u_rate_pct": 29.9
+      }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 #!/usr/bin/env Rscript
-# Article 55 (P09) — Independent R 4.5.3 Cross-Verification Engine (final)
+# Independent R 4.5.3 Cross-Verification Engine (75 Core Parity Checks)
 # Verifies:
 # 1) metafor::rma(method="REML", test="knha") for 21-RCT SAE (log RR & ARD) and 15/14-RCT Mortality (ARD & log RR)
-# 2) Same-family concurrent-era FAERS adjusted reporting-composition GLMs
-# 3) Consumer-vs-HCP Reporter Divergence Interaction GLMs
+# 2) Same-family concurrent-era FAERS adjusted reporting-composition GLMs (all 5 families x 5 core endpoints = 25 GLMs)
+# 3) Non-HCP-vs-HCP Reporter-Channel Divergence Index (RCDI) Interaction GLMs
 # 4) Supplementary drug-family staggered Canada Vigilance WLS-seasonality-HAC ITS (sandwich::NeweyWest)
-# 5) DerSimonian-Laird sensitivity & 30-PT Empirical Null MLE
+# 5) DerSimonian-Laird sensitivity & 26-PT Empirical Null MLE
 
 suppressPackageStartupMessages({
   library(jsonlite)
@@ -163,5 +163,5 @@ out <- list(
   )
 )
 write_json(out, out_json, auto_unbox = TRUE, pretty = TRUE, digits = 14)
-cat(sprintf("[R 4.5.3 + metafor %s CROSS-CHECK COMPLETE] %d checks | dREML=%.2e | dGLM=%.2e | dNDI=%.2e | dSITS=%.2e | dDL=%.2e | dEmp=%.2e\n",
+cat(sprintf("[R 4.5.3 + metafor %s CROSS-CHECK COMPLETE] %d checks | dREML=%.2e | dGLM=%.2e | dRCDI=%.2e | dSITS=%.2e | dDL=%.2e | dEmp=%.2e\n",
             as.character(packageVersion("metafor")), n_checks, max_reml, max_tost, max_noc, max_sits, max_dl, max_emp))

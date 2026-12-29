@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os
 """
-Article 55 (P09) — Step-0 Probe + External Regulatory, CT.gov v2, & Health Canada Extraction:
+External Regulatory (EMA EPAR, Drugs@FDA), ClinicalTrials.gov v2, and Health Canada Vigilance Extraction:
   1. EMA Official EPAR Medicines JSON (all European biosimilar authorizations across 5 families)
   2. FDA Drugs@FDA Biologics (BLA 351(k) biosimilars + reference BLAs across 5 families)
   3. ClinicalTrials.gov API v2 biosimilar trials across 5 families (metadata + Phase III RCT results arms)
@@ -279,7 +279,7 @@ def step3_ctgov_biosimilar_trials():
     return out
 
 
-def step4_canada_vigilance_p09():
+def step4_canada_vigilance():
     print("[4/5] Extracting 5-family oncology biologics from official Health Canada Vigilance (1,286,456 reports)...")
     # Build uppercase token matchers
     orig_map = {}
@@ -481,6 +481,6 @@ if __name__ == "__main__":
     step1_ema_epar()
     step2_fda_drugsfda_blas()
     step3_ctgov_biosimilar_trials()
-    step4_canada_vigilance_p09()
+    step4_canada_vigilance()
     step5_probe_faers_counts()
-    print("[P09 STEP-0 & EXTERNAL VALIDATION COMPLETE]")
+    print("[EXTERNAL REGULATORY & HEALTH CANADA EXTRACTION COMPLETE]")

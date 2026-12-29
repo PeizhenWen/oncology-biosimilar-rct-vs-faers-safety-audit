@@ -1,0 +1,1075 @@
+{
+  "NCT03084237": {
+    "family": "trastuzumab",
+    "label": "HLX02 (Hercessi/Zercepac) vs Herceptin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      325,
+      327
+    ],
+    "completed": [
+      155,
+      137
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 4,
+    "irr_terms": [
+      [
+        "ser",
+        "Infusion site infection",
+        [
+          [
+            "HLX02+Docetaxel",
+            0,
+            325
+          ],
+          [
+            "Herceptin\u00ae+Docetaxel",
+            1,
+            327
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Anaphylactic reaction",
+        [
+          [
+            "HLX02+Docetaxel",
+            1,
+            325
+          ],
+          [
+            "Herceptin\u00ae+Docetaxel",
+            0,
+            327
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Hypersensitivity",
+        [
+          [
+            "HLX02+Docetaxel",
+            0,
+            325
+          ],
+          [
+            "Herceptin\u00ae+Docetaxel",
+            1,
+            327
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "HLX02+Docetaxel",
+            42,
+            325
+          ],
+          [
+            "Herceptin\u00ae+Docetaxel",
+            32,
+            327
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02187744": {
+    "family": "trastuzumab",
+    "label": "PF-05280014 (Trazimera) vs Herceptin-EU [LVEF]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      113,
+      112
+    ],
+    "completed": [
+      109,
+      106
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01989676": {
+    "family": "trastuzumab",
+    "label": "PF-05280014 (Trazimera) vs Herceptin-EU [mBC]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      352,
+      355
+    ],
+    "completed": [
+      234,
+      217
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 5,
+    "irr_terms": [
+      [
+        "ser",
+        "Drug hypersensitivity",
+        [
+          [
+            "PF-05280014",
+            1,
+            349
+          ],
+          [
+            "Trastuzumab-EU",
+            0,
+            353
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Hypersensitivity",
+        [
+          [
+            "PF-05280014",
+            1,
+            349
+          ],
+          [
+            "Trastuzumab-EU",
+            0,
+            353
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Infusion related reaction",
+        [
+          [
+            "PF-05280014",
+            1,
+            349
+          ],
+          [
+            "Trastuzumab-EU",
+            1,
+            353
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Hypersensitivity pneumonitis",
+        [
+          [
+            "PF-05280014",
+            1,
+            349
+          ],
+          [
+            "Trastuzumab-EU",
+            0,
+            353
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "PF-05280014",
+            33,
+            349
+          ],
+          [
+            "Trastuzumab-EU",
+            31,
+            353
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT01901146": {
+    "family": "trastuzumab",
+    "label": "ABP 980 (Kanjinti) vs Herceptin [LILAC Neoadj]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      364,
+      361,
+      0,
+      0,
+      0
+    ],
+    "completed": [
+      358,
+      347,
+      0,
+      0,
+      0
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 1,
+    "irr_terms": [
+      [
+        "ser",
+        "Hypersensitivity",
+        [
+          [
+            "Neoadjuvant Phase: ABP 980",
+            1,
+            364
+          ],
+          [
+            "Neoadjuvant Phase: Trastuzumab",
+            0,
+            361
+          ],
+          [
+            "Adjuvant Phase: ABP 980/ABP 980",
+            0,
+            349
+          ],
+          [
+            "Adjuvant Phase: Trastuzumab/Trastuzumab",
+            0,
+            171
+          ],
+          [
+            "Adjuvant Phase: Trastuzumab/ABP 980",
+            0,
+            171
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02472964": {
+    "family": "trastuzumab",
+    "label": "MYL-1401O (Ogivri) vs Herceptin [HERITAGE]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      246,
+      247
+    ],
+    "completed": [
+      171,
+      185
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 5,
+    "irr_terms": [
+      [
+        "ser",
+        "Anaphylactic Reaction",
+        [
+          [
+            "Herceptin\u00a9 + Taxane",
+            0,
+            246
+          ],
+          [
+            "Myl 1401O Trastuzumab + Taxane",
+            2,
+            247
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Drug Hypersensitivity",
+        [
+          [
+            "Herceptin\u00a9 + Taxane",
+            0,
+            246
+          ],
+          [
+            "Myl 1401O Trastuzumab + Taxane",
+            1,
+            247
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Hypersensitivity",
+        [
+          [
+            "Herceptin\u00a9 + Taxane",
+            2,
+            246
+          ],
+          [
+            "Myl 1401O Trastuzumab + Taxane",
+            0,
+            247
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Infusion Related Reaction",
+        [
+          [
+            "Herceptin\u00a9 + Taxane",
+            1,
+            246
+          ],
+          [
+            "Myl 1401O Trastuzumab + Taxane",
+            0,
+            247
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion Related Reaction",
+        [
+          [
+            "Herceptin\u00a9 + Taxane",
+            11,
+            246
+          ],
+          [
+            "Myl 1401O Trastuzumab + Taxane",
+            17,
+            247
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02149524": {
+    "family": "trastuzumab",
+    "label": "SB3 (Ontruzant) vs Herceptin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "DOUBLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      438,
+      437
+    ],
+    "completed": [
+      384,
+      380
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 2,
+    "irr_terms": [
+      [
+        "ser",
+        "Infusion related reaction",
+        [
+          [
+            "Herceptin (Trastuzumab)",
+            2,
+            438
+          ],
+          [
+            "SB3 (Proposed Trastuzumab Biosimilar)",
+            0,
+            437
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "Herceptin (Trastuzumab)",
+            42,
+            438
+          ],
+          [
+            "SB3 (Proposed Trastuzumab Biosimilar)",
+            37,
+            437
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT01764022": {
+    "family": "trastuzumab",
+    "label": "BCD-022 vs Herceptin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      115,
+      110
+    ],
+    "completed": [
+      107,
+      96
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01966003": {
+    "family": "bevacizumab",
+    "label": "ABP 215 (Mvasi) vs Avastin [MAPLE]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      328,
+      314
+    ],
+    "completed": [
+      58,
+      44
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT02364999": {
+    "family": "bevacizumab",
+    "label": "PF-06439535 (Zirabev) vs Avastin-EU [REFLECTIONS]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "DOUBLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      358,
+      361
+    ],
+    "completed": [
+      193,
+      188
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT02754882": {
+    "family": "bevacizumab",
+    "label": "SB8 (Aybintio/Onbevzi) vs Avastin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      384,
+      379
+    ],
+    "completed": [
+      38,
+      35
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT03296163": {
+    "family": "bevacizumab",
+    "label": "MB02 (Alymsys) vs Avastin-EU",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "TRIPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      315,
+      312
+    ],
+    "completed": [
+      207,
+      220
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01763645": {
+    "family": "bevacizumab",
+    "label": "BCD-021 vs Avastin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "DOUBLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      211,
+      142
+    ],
+    "completed": [
+      87,
+      56
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT03676192": {
+    "family": "bevacizumab",
+    "label": "CT-P16 (Vegzelma) vs Avastin",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "DOUBLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      347,
+      342
+    ],
+    "completed": [
+      241,
+      258
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01419665": {
+    "family": "rituximab",
+    "label": "GP2013 (Rixathon) vs MabThera [ASSIST-FL]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      312,
+      315
+    ],
+    "completed": [
+      274,
+      274
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 5,
+    "irr_terms": [
+      [
+        "ser",
+        "Anaphylactic reaction",
+        [
+          [
+            "Combination GP2013+CVP",
+            0,
+            312
+          ],
+          [
+            "Combination MabThera+CVP",
+            1,
+            315
+          ],
+          [
+            "Maintenance GP2013",
+            0,
+            254
+          ],
+          [
+            "Maintenance MabThera",
+            0,
+            252
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Drug hypersensitivity",
+        [
+          [
+            "Combination GP2013+CVP",
+            0,
+            312
+          ],
+          [
+            "Combination MabThera+CVP",
+            1,
+            315
+          ],
+          [
+            "Maintenance GP2013",
+            0,
+            254
+          ],
+          [
+            "Maintenance MabThera",
+            0,
+            252
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Hypersensitivity",
+        [
+          [
+            "Combination GP2013+CVP",
+            0,
+            312
+          ],
+          [
+            "Combination MabThera+CVP",
+            1,
+            315
+          ],
+          [
+            "Maintenance GP2013",
+            0,
+            254
+          ],
+          [
+            "Maintenance MabThera",
+            0,
+            252
+          ]
+        ]
+      ],
+      [
+        "ser",
+        "Infusion related reaction",
+        [
+          [
+            "Combination GP2013+CVP",
+            3,
+            312
+          ],
+          [
+            "Combination MabThera+CVP",
+            1,
+            315
+          ],
+          [
+            "Maintenance GP2013",
+            0,
+            254
+          ],
+          [
+            "Maintenance MabThera",
+            0,
+            252
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "Combination GP2013+CVP",
+            41,
+            312
+          ],
+          [
+            "Combination MabThera+CVP",
+            37,
+            315
+          ],
+          [
+            "Maintenance GP2013",
+            5,
+            254
+          ],
+          [
+            "Maintenance MabThera",
+            4,
+            252
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02213263": {
+    "family": "rituximab",
+    "label": "PF-05280586 (Ruxience) vs Rituximab-EU [REFLECTIONS]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "DOUBLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "INVESTIGATOR"
+    ],
+    "started": [
+      198,
+      196
+    ],
+    "completed": [
+      170,
+      170
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 8,
+    "irr_terms": [
+      [
+        "ser",
+        "Infusion related reaction",
+        [
+          [
+            "Rituximab-EU",
+            1,
+            197
+          ],
+          [
+            "PF-05280586",
+            0,
+            196
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion site bruising",
+        [
+          [
+            "Rituximab-EU",
+            1,
+            197
+          ],
+          [
+            "PF-05280586",
+            0,
+            196
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion site erythema",
+        [
+          [
+            "Rituximab-EU",
+            1,
+            197
+          ],
+          [
+            "PF-05280586",
+            0,
+            196
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion site extravasation",
+        [
+          [
+            "Rituximab-EU",
+            1,
+            197
+          ],
+          [
+            "PF-05280586",
+            0,
+            196
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion site pain",
+        [
+          [
+            "Rituximab-EU",
+            0,
+            197
+          ],
+          [
+            "PF-05280586",
+            1,
+            196
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Drug hypersensitivity",
+        [
+          [
+            "Rituximab-EU",
+            0,
+            197
+          ],
+          [
+            "PF-05280586",
+            1,
+            196
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02747043": {
+    "family": "rituximab",
+    "label": "ABP 798 (Riabni) vs Rituxan [JASMINE]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      128,
+      128
+    ],
+    "completed": [
+      118,
+      123
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT02162771": {
+    "family": "rituximab",
+    "label": "CT-P10 (Truxima) vs Rituxan [AFL]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      70,
+      70
+    ],
+    "completed": [
+      62,
+      62
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 2,
+    "irr_terms": [
+      [
+        "ser",
+        "Anaphylactic shock",
+        [
+          [
+            "CT-P10",
+            1,
+            70
+          ],
+          [
+            "Rituxan",
+            0,
+            70
+          ]
+        ]
+      ],
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "CT-P10",
+            16,
+            70
+          ],
+          [
+            "Rituxan",
+            19,
+            70
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT02260804": {
+    "family": "rituximab",
+    "label": "CT-P10 (Truxima) vs Rituxan [LTBFL]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      130,
+      128
+    ],
+    "completed": [
+      128,
+      128
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 1,
+    "irr_terms": [
+      [
+        "oth",
+        "Infusion related reaction",
+        [
+          [
+            "CT-P10",
+            42,
+            130
+          ],
+          [
+            "Rituxan",
+            39,
+            128
+          ]
+        ]
+      ]
+    ]
+  },
+  "NCT01735175": {
+    "family": "pegfilgrastim",
+    "label": "LA-EP2006 (Ziextenzo) vs Neulasta [PROTECT-1]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      159,
+      157
+    ],
+    "completed": [
+      130,
+      144
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01516736": {
+    "family": "pegfilgrastim",
+    "label": "LA-EP2006 (Ziextenzo) vs Neulasta [PROTECT-2]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      155,
+      153
+    ],
+    "completed": [
+      135,
+      140
+    ],
+    "deaths_reported_ctgov": true,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  },
+  "NCT01519700": {
+    "family": "filgrastim",
+    "label": "EP2006 (Zarxio) vs Neupogen [PIONEER]",
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "masking": "QUADRUPLE",
+    "whoMasked": [
+      "PARTICIPANT",
+      "CARE_PROVIDER",
+      "INVESTIGATOR",
+      "OUTCOMES_ASSESSOR"
+    ],
+    "started": [
+      54,
+      55,
+      55,
+      54
+    ],
+    "completed": [
+      45,
+      49,
+      48,
+      47
+    ],
+    "deaths_reported_ctgov": false,
+    "irr_terms_count": 0,
+    "irr_terms": []
+  }
+}

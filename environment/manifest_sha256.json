@@ -1,34 +1,54 @@
 {
   "code/01_download_full_faers.py": {
-    "bytes": 14476,
-    "sha256": "cf4cce4920b4f4458198c36604dee71ae65cced1b8a33f26a921759e52a3d2b9"
+    "size_bytes": 14539,
+    "sha256": "c58597cda8c290e4a4e12f0468e2c6af1e6decebf06f4fe4f7eee093e18760e9"
   },
   "code/01a_download_regulatory_ctgov_canada.py": {
-    "bytes": 23161,
-    "sha256": "71214c5c17888a44ffdd6dee4c4237bc5896c31348911bd8a679e4900428a3e5"
+    "size_bytes": 23177,
+    "sha256": "432c903f2ea57b5cdc29b81b4dc477c32f7ce587bc89cbac57b06077442248bd"
   },
   "code/01b_fetch_curated_pivotal_rcts.py": {
-    "bytes": 6954,
-    "sha256": "99a3a8824038f811237e2961ae687d7db91b30fc892638a15c3e61f718e42180"
+    "size_bytes": 7078,
+    "sha256": "5217d7cead0f9f3434e7382479089846a4f245dcac98e1c6a52daffce77dc08d"
   },
   "code/02_analyze_biosimilars.py": {
-    "bytes": 77297,
-    "sha256": "97a3068a081ed93e95cbd467cf11d00a91642a3c64146a7de8047dbfd15fcb9a"
+    "size_bytes": 82351,
+    "sha256": "8c884dae46b116bc5e7a88f4aff989c55766688e7f886e1f5f78d384ffa8e2c4"
   },
   "code/02b_r_crosscheck.R": {
-    "bytes": 7415,
-    "sha256": "e8ad5daf1cf8ccf36ac021a168ddc857fa0ec0299e16b453026a3cfefbdd635a"
+    "size_bytes": 7477,
+    "sha256": "0887cd6c9b0714029e8ef4d6bdac3f8d652fa7b745ca8135789afb631cbd6315"
+  },
+  "code/03_sensitivity_audits.py": {
+    "size_bytes": 64587,
+    "sha256": "87b985623a4080f2a04906c0ba401b70163d70e1ce0047aa8883019264c17564"
   },
   "code/04_make_figures.py": {
-    "bytes": 29303,
-    "sha256": "31b931c13ca89d497f9cbe74dfd8aa7b6169d3c5eb1932ee41befa697f2763fa"
+    "size_bytes": 30548,
+    "sha256": "d2446f8c2447014c72aeaa16f797f352588dd51610b6a84ed138b694470c1938"
+  },
+  "results/faers_inn_traceability_census.json": {
+    "size_bytes": 37263,
+    "sha256": "fbb2754c498f4fa98ff2f5fbbb176180d0ffd8172c382caded0a1a37ffda6b7d"
   },
   "results/master_results.json": {
-    "bytes": 257836,
-    "sha256": "462fdedce3366b110be6bc15ae1f24abc687f9cd37a0f60fa0047f09218f91e9"
+    "size_bytes": 289502,
+    "sha256": "c92bee5969dc8ebe5dfe2bbf5c9493bc90257b74e95e5f877672c1b005929922"
   },
   "results/r_crosscheck_results.json": {
-    "bytes": 20813,
-    "sha256": "817e280597941990f45e2f08f7b632a44190c7d1cfc516143941794ac7f25218"
+    "size_bytes": 24113,
+    "sha256": "df91d94c046e97e1e827efe608fcd57feaff778f78ac311d1b39cab2de1e8ea4"
+  },
+  "results/rct_rob2_and_irr_audit.json": {
+    "size_bytes": 19700,
+    "sha256": "8b6a09daa4fe157d612253a52091d258a15c31d7c613641040a17f6f109bfd69"
+  },
+  "results/rct_timeframes_ctgov.json": {
+    "size_bytes": 9475,
+    "sha256": "3eac4557dcee460637e914ae6cca03b145ffcc6f00ad6ebebadc3da10b60f190"
+  },
+  "results/sensitivity_audits_results.json": {
+    "size_bytes": 81393,
+    "sha256": "abeee56a50d9cfc0d0a29a96a5f6331be064941779c1e48a9a99fde20066f3bf"
   }
 }

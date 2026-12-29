@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
-Article 55 (P09) — Clean Curated 22 Head-to-Head Biosimilar-vs-Originator RCTs (CT.gov v2)
+Curated Head-to-Head Oncology Biosimilar-vs-Originator RCTs (ClinicalTrials.gov API v2; 23 Screened -> 21 Blinded Phase III Oncology RCTs, N = 10,054)
 Explicitly audits exact eventGroup IDs (bio_eg vs orig_eg) across all 5 oncology biologic
-families (trastuzumab 7, bevacizumab 6, rituximab 6, pegfilgrastim 2 Phase III + 1 Phase IV,
-filgrastim 1 pivotal PIONEER Phase III) — zero cooperative-group chemo contamination!
+families (23 screened head-to-head trials; NCT04268771 [rheumatoid arthritis] and NCT03511378 [open-label Phase IV] excluded in primary analysis, yielding 21 blinded oncology Phase III RCTs [15 quadruple-, 5 double-, 1 triple-blind; N = 10,054]).
 """
 import json
 import time

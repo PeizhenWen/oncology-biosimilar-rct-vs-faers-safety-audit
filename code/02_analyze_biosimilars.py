@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Article 55 (P09) — Master Dual-Engine Statistical Analysis Pipeline
-Pan-Cancer 5 Oncology Biosimilar Families vs Reference Originators (2015-2026Q3):
-  - Multi-layer 3-stage cross-manufacturer deduplication
+Master Dual-Engine Statistical Analysis Pipeline (Python 3.10 + R 4.5.3)
+Five Oncology Biosimilar Families vs Reference Originators (2015-2026Q3):
+  - Multi-layer 3-stage cross-manufacturer deduplication (brand/4-letter-suffix attributed FAERS)
   - Hard ADC/SC-hyaluronidase/MedDRA MedErr SMQ exclusion (residual == 0)
-  - Strict Oncology-Indication restriction (excluding autoimmune rituximab & ophthalmic bevacizumab)
+  - Non-oncology-excluded restriction (excluding autoimmune rituximab & ophthalmic bevacizumab)
   - Contemporaneous post-biosimilar calendar-year matching
-  - Formal TOST [0.80, 1.25] multivariable equivalence testing across 5 families + DL pooling
-  - Consumer vs MD/HP Nocebo Divergence Index (NDI) interaction deconvolution
-  - Weber post-launch trajectory (Years 1-2 vs Years 3-4 vs Years 5+)
-  - 4-letter suffix / brand traceability audit & probabilistic INN tipping-point sensitivity
-  - Autonomous Health Canada Vigilance TOST replication + Mandatory-Switch ITS (Newey-West HAC)
-  - 23 hand-audited head-to-head Phase III/IV CT.gov equivalence RCT calibration (N=10,332)
-  - 30-PT negative-control empirical null + 24-specification multiverse
-  - Exact dual-engine Python 3.10 <-> R 4.5.3 machine-precision cross-verification
+  - Active-comparator multivariable FAERS aROR modeling across 5 families + DL dispersion pooling
+  - Non-HCP vs HCP Reporter-Channel Divergence Index (RCDI) interaction deconvolution
+  - Post-launch event-composition trajectory (Years 1 to 6+)
+  - Strict-subset US vs Non-US brand/4-letter-suffix traceability census (N=464,992) & deterministic concurrent-era tipping-point sensitivity
+  - Autonomous Health Canada Vigilance descriptive quarterly trends + exploratory staggered family WLS-HAC ITS
+  - 21 audited blinded Phase III oncology RCTs (15 quadruple-, 5 double-, 1 triple-blind; N=10,054) REML+KNHA TOST benchmark
+  - 26-PT negative-control empirical null calibration + covariate-adjusted 24-specification multiverse
+  - Exact dual-engine Python 3.10 <-> R 4.5.3 machine-precision cross-verification (75 checks)
 """
 import csv
 import gzip
@@ -572,7 +572,7 @@ def load_and_curate_faers():
                 by_id[sid] = r
     n_stage1 = len(by_id)
 
-    # Figure Generation + Stage 3 forensic multi-layer cross-manufacturer dedup
+    # Stage 2 + Stage 3 forensic multi-layer cross-manufacturer dedup
     seen_comp = set()
     seen_xm_demo = set()
     seen_xm_start = set()
@@ -693,8 +693,9 @@ def load_and_curate_faers():
         qual = str(r.get("qual") or "")
         hcp = 1 if qual in ("1", "2", "3") else 0
         death = 1 if str(r.get("dth") or "") == "1" else 0
-        # Bare-PSP death indicator: fatal report carrying ONLY bare "death" / cancer-progression PTs
-        bare_psp_death = int(death == 1 and bool(pt_set) and all(pt in BARE_PSP_DEATH_PTS for pt in pt_set))
+        # Bare-death indicator: fatal report carrying ONLY bare "death" / cancer-progression PTs
+        # Defensive check: openFDA FAERS & Health Canada Vigilance enforce non-empty PT lists (0 empty-PT fatal records across all 236,974 raw FAERS & 34,695 Canada records)
+        bare_psp_death = int(death == 1 and (not pt_set or all(pt in BARE_PSP_DEATH_PTS for pt in pt_set)))
         toxic_death = int(death == 1 and bare_psp_death == 0)
         serious = 1 if str(r.get("ser") or "") == "1" else 0
         y_anaph = int(bool(pt_set & ANAPH_IRR_PTS))
@@ -1062,73 +1063,143 @@ def analyze_ctgov_rcts():
 
 
 def analyze_traceability_and_tipping_point(df_primary):
-    """4-letter suffix / brand traceability audit (2015-2026) & exact probabilistic INN tipping-point sensitivity."""
-    census = json.loads((VAL_DIR / "faers_inn_traceability_census_2015_2026Q3.json").read_text(encoding="utf-8"))
+    """Strict-subset US vs Non-US brand/4-letter-suffix traceability census (2015-2026Q3, N=464,992)
+    & same-denominator deterministic concurrent-era unattributed-INN tipping-point sensitivity."""
+    census = json.loads((VAL_DIR / "faers_inn_traceability_census.json").read_text(encoding="utf-8"))["families"]
     trace_by_fam = {}
-    yearly_overall = {str(yr): {"all": 0, "brand": 0} for yr in range(2015, 2027)}
-    rep_overall = {"hp_all": 0, "hp_brand": 0, "cons_all": 0, "cons_brand": 0}
+    yearly_overall = {str(yr): {"all": 0, "brand": 0, "us_all": 0, "us_brand": 0, "nonus_all": 0, "nonus_brand": 0}
+                      for yr in range(2015, 2027)}
+    rep_overall = {"hp_all": 0, "hp_brand": 0, "cons_all": 0, "cons_brand": 0,
+                   "us_hp_all": 0, "us_hp_brand": 0, "us_cons_all": 0, "us_cons_brand": 0}
 
     for fk in FAMILIES:
         c = census[fk]
-        tot_inn = max(1, c["all_total"])
-        tot_brand = sum(c["by_year_brand"].values())
-        unatt = max(0, tot_inn - tot_brand)
-        hp_all = sum(c["by_reporter_all"].get(k, 0) for k in ("1", "2", "3"))
-        hp_br = sum(c["by_reporter_brand"].get(k, 0) for k in ("1", "2", "3"))
-        cn_all = sum(c["by_reporter_all"].get(k, 0) for k in ("4", "5"))
-        cn_br = sum(c["by_reporter_brand"].get(k, 0) for k in ("4", "5"))
+        ay = c["all_years"]
+        ce = c["concurrent_era"]
+        tot_inn = max(1, int(ay["total"]))
+        tot_brand = int(ay["brand"])
+        unatt = int(ay["unatt"])
+        assert tot_brand + unatt == tot_inn, f"Strict-subset violation for {fk}"
+
+        us_tot = max(1, int(ay["us_total"]))
+        us_br = int(ay["us_brand"])
+        nu_tot = max(1, int(ay["nonus_total"]))
+        nu_br = int(ay["nonus_brand"])
+
+        hp_all = sum(ay["rep_all"].get(k, 0) for k in ("1", "2", "3"))
+        hp_br = sum(ay["rep_brand"].get(k, 0) for k in ("1", "2", "3"))
+        cn_all = sum(ay["rep_all"].get(k, 0) for k in ("4", "5"))
+        cn_br = sum(ay["rep_brand"].get(k, 0) for k in ("4", "5"))
+        us_hp_all = sum(ay["us_rep_all"].get(k, 0) for k in ("1", "2", "3"))
+        us_hp_br = sum(ay["us_rep_brand"].get(k, 0) for k in ("1", "2", "3"))
+        us_cn_all = sum(ay["us_rep_all"].get(k, 0) for k in ("4", "5"))
+        us_cn_br = sum(ay["us_rep_brand"].get(k, 0) for k in ("4", "5"))
         rep_overall["hp_all"] += hp_all; rep_overall["hp_brand"] += hp_br
         rep_overall["cons_all"] += cn_all; rep_overall["cons_brand"] += cn_br
+        rep_overall["us_hp_all"] += us_hp_all; rep_overall["us_hp_brand"] += us_hp_br
+        rep_overall["us_cons_all"] += us_cn_all; rep_overall["us_cons_brand"] += us_cn_br
 
-        yr_rates = {}
+        yr_rates, yr_us_rates, yr_nu_rates = {}, {}, {}
         for yr in range(2015, 2027):
             ys = str(yr)
-            ya = c["by_year_all"].get(ys, 0); yb = c["by_year_brand"].get(ys, 0)
+            yd = c["by_year"][ys]
+            ya, yb = int(yd["all"]), int(yd["brand"])
+            yua, yub = int(yd["us_all"]), int(yd["us_brand"])
+            yna, ynb = int(yd["nonus_all"]), int(yd["nonus_brand"])
+            assert yb <= ya and yub <= yua and ynb <= yna, f"Subset violation {fk} {ys}"
             yearly_overall[ys]["all"] += ya; yearly_overall[ys]["brand"] += yb
-            yr_rates[ys] = r_hu(100.0 * min(yb, ya) / max(1, ya), 1)
+            yearly_overall[ys]["us_all"] += yua; yearly_overall[ys]["us_brand"] += yub
+            yearly_overall[ys]["nonus_all"] += yna; yearly_overall[ys]["nonus_brand"] += ynb
+            yr_rates[ys] = r_hu(100.0 * yb / max(1, ya), 1)
+            yr_us_rates[ys] = r_hu(100.0 * yub / max(1, yua), 1)
+            yr_nu_rates[ys] = r_hu(100.0 * ynb / max(1, yna), 1)
 
-        # Tipping-point sensitivity on Hard Objective Death & Anaph/IRR:
-        # Observed brand-attributed counts (bio vs orig) + unattributed INN pool U split by (f_bio, risk_mult)
+        # Leak-free, same-denominator concurrent-era tipping-point sensitivity:
+        # u_rate comes directly from openFDA strict-subset concurrent-era unattributed deaths / unattributed total
+        # (ZERO leakage of excluded/duplicate/pre-2018 branded deaths!).
+        # Unattributed pool U_curated is scaled by each family's concurrent curation retention factor (nb+no)/conc_brand
+        # so observed curated counts (nb, no) and unattributed pool U_curated share the exact same deduplicated/curated scale.
         sub = df_primary[df_primary["family"] == fk]
         nb = int((sub["bio"] == 1).sum()); no = int((sub["bio"] == 0).sum())
         eb = int(sub.loc[sub["bio"] == 1, "death"].sum()); eo = int(sub.loc[sub["bio"] == 0, "death"].sum())
-        # Base unattributed INN death rate from census
-        u_rate = max(0.01, min(0.50, (c["all_death"] - eb - eo) / max(1, unatt)))
-        # Solve tipping-point risk multiplier rho_tip at f_bio = 0.25 (25% of unattributed INN are biosimilars) required to push combined OR >= 1.25!
-        grid = []
-        for f_bio in (0.10, 0.20, 0.30, 0.40):
-            for mult in (1.00, 1.15, 1.30, 1.50, 1.75, 2.00):
-                ub = unatt * f_bio; uo = unatt * (1.0 - f_bio)
-                p_o = u_rate / (f_bio * mult + (1.0 - f_bio))
-                p_b = min(0.95, p_o * mult)
-                a1 = eb + ub * p_b; b1 = (nb + ub) - a1
-                c1 = eo + uo * p_o; d1 = (no + uo) - c1
-                or_comb = (a1 * d1) / max(1e-9, b1 * c1)
-                grid.append({"f_bio": f_bio, "risk_mult": mult, "combined_or": r_hu(or_comb, 2), "breaches_125": bool(or_comb > 1.25)})
+        conc_unatt = int(ce["unatt"])
+        conc_brand = max(1, int(ce["brand"]))
+        conc_unatt_death = int(ce["death_unatt"])
+        u_rate = conc_unatt_death / max(1, conc_unatt)
+        ret_factor = (nb + no) / conc_brand
+        u_curated = int(round(conc_unatt * ret_factor))
+
+        def build_grid(U_pool):
+            g_out = []
+            for f_bio in (0.10, 0.20, 0.30, 0.40):
+                for mult in (1.00, 1.15, 1.30, 1.50, 1.75, 2.00):
+                    ub = U_pool * f_bio; uo = U_pool * (1.0 - f_bio)
+                    p_o = u_rate / (f_bio * mult + (1.0 - f_bio))
+                    p_b = min(0.95, p_o * mult)
+                    a1 = eb + ub * p_b; b1 = (nb + ub) - a1
+                    c1 = eo + uo * p_o; d1 = (no + uo) - c1
+                    or_comb = (a1 * d1) / max(1e-9, b1 * c1)
+                    g_out.append({"f_bio": f_bio, "risk_mult": mult, "combined_or": r_hu(or_comb, 2), "breaches_125": bool(or_comb > 1.25)})
+            return g_out
 
         trace_by_fam[fk] = {
             "total_inn_2015_2026": tot_inn, "brand_attributed": tot_brand, "unattributed_inn": unatt,
-            "traceability_pct": r_hu(100.0 * min(tot_brand, tot_inn) / tot_inn, 1),
-            "hp_traceability_pct": r_hu(100.0 * min(hp_br, hp_all) / max(1, hp_all), 1),
-            "consumer_traceability_pct": r_hu(100.0 * min(cn_br, cn_all) / max(1, cn_all), 1),
+            "traceability_pct": r_hu(100.0 * tot_brand / tot_inn, 1),
+            "us_total_inn": us_tot, "us_brand_attributed": us_br,
+            "us_traceability_pct": r_hu(100.0 * us_br / us_tot, 1),
+            "nonus_total_inn": nu_tot, "nonus_brand_attributed": nu_br,
+            "nonus_traceability_pct": r_hu(100.0 * nu_br / nu_tot, 1),
+            "hp_traceability_pct": r_hu(100.0 * hp_br / max(1, hp_all), 1),
+            "consumer_traceability_pct": r_hu(100.0 * cn_br / max(1, cn_all), 1),
+            "us_hp_traceability_pct": r_hu(100.0 * us_hp_br / max(1, us_hp_all), 1),
+            "us_consumer_traceability_pct": r_hu(100.0 * us_cn_br / max(1, us_cn_all), 1),
             "yearly_traceability_pct": yr_rates,
-            "tipping_point_grid": grid,
+            "yearly_us_traceability_pct": yr_us_rates,
+            "yearly_nonus_traceability_pct": yr_nu_rates,
+            "concurrent_era_unatt": conc_unatt,
+            "concurrent_era_brand": conc_brand,
+            "concurrent_era_unatt_death": conc_unatt_death,
+            "concurrent_era_u_rate_pct": r_hu(100.0 * u_rate, 1),
+            "curation_retention_pct": r_hu(100.0 * ret_factor, 1),
+            "curated_scaled_unatt_pool": u_curated,
+            "observed_nb": nb, "observed_eb": eb, "observed_no": no, "observed_eo": eo,
+            "tipping_point_grid": build_grid(u_curated),
+            "tipping_point_grid_raw_conc": build_grid(conc_unatt),
         }
 
-    yr_summary = {ys: r_hu(100.0 * min(v["brand"], v["all"]) / max(1, v["all"]), 1) for ys, v in yearly_overall.items()}
+    tot_all = sum(v["all"] for v in yearly_overall.values())
+    tot_br = sum(v["brand"] for v in yearly_overall.values())
+    tot_us_all = sum(v["us_all"] for v in yearly_overall.values())
+    tot_us_br = sum(v["us_brand"] for v in yearly_overall.values())
+    tot_nu_all = sum(v["nonus_all"] for v in yearly_overall.values())
+    tot_nu_br = sum(v["nonus_brand"] for v in yearly_overall.values())
+
     return {
-        "overall_inn_total": sum(v["all"] for v in yearly_overall.values()),
-        "overall_brand_total": sum(v["brand"] for v in yearly_overall.values()),
-        "overall_traceability_pct": r_hu(100.0 * sum(v["brand"] for v in yearly_overall.values()) / max(1, sum(v["all"] for v in yearly_overall.values())), 1),
-        "hp_overall_trace_pct": r_hu(100.0 * min(rep_overall["hp_brand"], rep_overall["hp_all"]) / max(1, rep_overall["hp_all"]), 1),
-        "consumer_overall_trace_pct": r_hu(100.0 * min(rep_overall["cons_brand"], rep_overall["cons_all"]) / max(1, rep_overall["cons_all"]), 1),
-        "yearly_overall_pct": yr_summary,
+        "strict_subset_verified": True,
+        "overall_inn_total": tot_all,
+        "overall_brand_total": tot_br,
+        "overall_unatt_total": tot_all - tot_br,
+        "overall_traceability_pct": r_hu(100.0 * tot_br / max(1, tot_all), 1),
+        "us_overall_inn_total": tot_us_all,
+        "us_overall_brand_total": tot_us_br,
+        "us_overall_trace_pct": r_hu(100.0 * tot_us_br / max(1, tot_us_all), 1),
+        "nonus_overall_inn_total": tot_nu_all,
+        "nonus_overall_brand_total": tot_nu_br,
+        "nonus_overall_trace_pct": r_hu(100.0 * tot_nu_br / max(1, tot_nu_all), 1),
+        "hp_overall_trace_pct": r_hu(100.0 * rep_overall["hp_brand"] / max(1, rep_overall["hp_all"]), 1),
+        "consumer_overall_trace_pct": r_hu(100.0 * rep_overall["cons_brand"] / max(1, rep_overall["cons_all"]), 1),
+        "us_hp_overall_trace_pct": r_hu(100.0 * rep_overall["us_hp_brand"] / max(1, rep_overall["us_hp_all"]), 1),
+        "us_consumer_overall_trace_pct": r_hu(100.0 * rep_overall["us_cons_brand"] / max(1, rep_overall["us_cons_all"]), 1),
+        "yearly_overall_pct": {ys: r_hu(100.0 * v["brand"] / max(1, v["all"]), 1) for ys, v in yearly_overall.items()},
+        "yearly_us_pct": {ys: r_hu(100.0 * v["us_brand"] / max(1, v["us_all"]), 1) for ys, v in yearly_overall.items()},
+        "yearly_nonus_pct": {ys: r_hu(100.0 * v["nonus_brand"] / max(1, v["nonus_all"]), 1) for ys, v in yearly_overall.items()},
+        "yearly_us_share_pct": {ys: r_hu(100.0 * v["us_all"] / max(1, v["all"]), 1) for ys, v in yearly_overall.items()},
         "by_family": trace_by_fam,
     }
 
 
 def main():
-    print("=== ARTICLE 55 (P09) 5-FAMILY ONCOLOGY BIOSIMILAR EQUIVALENCE & BIAS AUDIT ===", flush=True)
+    print("=== FIVE-FAMILY ONCOLOGY BIOSIMILAR SAFETY EQUIVALENCE & REPORTING DIVERGENCE AUDIT ===", flush=True)
     df_all, flow = load_and_curate_faers()
     ema_meta = json.loads((VAL_DIR / "ema_epar_5families.json").read_text(encoding="utf-8"))
     fda_blas = json.loads((VAL_DIR / "fda_drugsfda_blas_5families.json").read_text(encoding="utf-8"))
@@ -1138,7 +1209,7 @@ def main():
     df_hp = df_prim[df_prim["hcp"] == 1].copy()
 
     # Temporary directory for exact R 4.5.3 cross-verification CSVs
-    tmp_r = Path(tempfile.mkdtemp(prefix="p09_rcross_"))
+    tmp_r = Path(tempfile.mkdtemp(prefix="biosim_rcross_"))
     r_input = {"tost_specs": {}, "nocebo_specs": {}, "its_specs": {}, "dl_specs": {}, "empnull_specs": {}}
 
     # 1. Family Inventory & Primary TOST [0.80, 1.25] Safety Equivalence
@@ -1181,7 +1252,7 @@ def main():
             ("Nocebo_Ineff", "y_nocebo"),
             ("Subj_Symptom", "y_symp"),
         ]:
-            export_r = ep_lbl in ("Hard_Composite", "Death", "Anaph_IRR")
+            export_r = ep_lbl in ("Hard_Composite", "Death", "Toxic_Death", "Organ_Hard", "Anaph_IRR")
             res_p, rdf = fit_tost_glm(sub_p, yc, return_df_for_r=export_r)
             res_hp, _ = fit_tost_glm(sub_hp, yc, return_df_for_r=False)
             res_ser, _ = fit_tost_glm(sub_ser, yc, return_df_for_r=False)
@@ -1276,14 +1347,14 @@ def main():
         "py_mu": emp_null["mu_exact"], "py_sigma": emp_null["sigma_exact"],
     }
 
-    # 6. 24-Specification Multiverse (6 cohort strata x 4 era/region/severity strata)
+    # 6. 24-Specification Multiverse (6 cohort strata x 4 era/region strata; covariate-adjusted family-FE aRORs + 95% CIs; NO FAERS equivalence margins)
     mv_cohorts = [
-        ("Primary_Onc",      lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1)),
-        ("All_Indications",  lambda d: d["concurrent"] == 1),
-        ("MD_HP_Only",       lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["hcp"] == 1)),
-        ("Consumer_Only",    lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["hcp"] == 0)),
-        ("Age_Ge65",         lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["age_ge65"] == 1)),
-        ("Age_Lt65",         lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["age_ge65"] == 0) & (d["age_miss"] == 0)),
+        ("NonOnc_Excluded_Primary", lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1)),
+        ("All_Indications",         lambda d: d["concurrent"] == 1),
+        ("HCP_Only",                lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["hcp"] == 1)),
+        ("NonHCP_Only",             lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["hcp"] == 0)),
+        ("Age_Ge65",                lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["age_ge65"] == 1)),
+        ("Age_Lt65",                lambda d: (d["onc_ok"] == 1) & (d["concurrent"] == 1) & (d["age_ge65"] == 0) & (d["age_miss"] == 0)),
     ]
     mv_layers = [
         ("All_Concurrent",   lambda d: d["ryear"] >= 2015),
@@ -1297,27 +1368,31 @@ def main():
             sub = df_all[cf_fn(df_all) & lf_fn(df_all)]
             rec = {"spec": len(mv_rows) + 1, "cohort": cl, "layer": ll, "n": int(len(sub)), "eps": {}}
             for ep_lbl, yc in [("Hard_Composite", "y_hard_comp"), ("Death", "death"), ("Anaph_IRR", "y_anaph"), ("Nocebo_Ineff", "y_nocebo")]:
+                res_adj, _ = fit_tost_glm(sub, yc, return_df_for_r=False, include_family_fe=True)
                 a = int(sub.loc[sub["bio"] == 1, yc].sum()); nb = int((sub["bio"] == 1).sum())
                 c = int(sub.loc[sub["bio"] == 0, yc].sum()); no = int((sub["bio"] == 0).sum())
-                if nb >= 30 and no >= 30 and a >= 3 and c >= 3:
-                    or_v = ((a + 0.5) * (no - c + 0.5)) / ((nb - a + 0.5) * (c + 0.5))
-                    se_v = math.sqrt(1 / (a + 0.5) + 1 / (nb - a + 0.5) + 1 / (c + 0.5) + 1 / (no - c + 0.5))
-                    z90 = float(stats.norm.ppf(0.95))
-                    lo90, hi90 = math.exp(math.log(or_v) - z90 * se_v), math.exp(math.log(or_v) + z90 * se_v)
-                    rec["eps"][ep_lbl] = {"or": r_hu(or_v, 2), "lo90": r_hu(lo90, 2), "hi90": r_hu(hi90, 2),
-                                          "non_inferior_125": bool(hi90 <= 1.25), "elevated_gt125": bool(lo90 > 1.25)}
+                if res_adj is not None and nb >= 30 and no >= 30 and a >= 3 and c >= 3:
+                    crude_or = ((a + 0.5) * (no - c + 0.5)) / ((nb - a + 0.5) * (c + 0.5))
+                    crude_se = math.sqrt(1 / (a + 0.5) + 1 / (nb - a + 0.5) + 1 / (c + 0.5) + 1 / (no - c + 0.5))
+                    rec["eps"][ep_lbl] = {
+                        "aror": res_adj["aor"], "lo95": res_adj["lo95"], "hi95": res_adj["hi95"],
+                        "crude_or": r_hu(crude_or, 2),
+                        "crude_lo95": r_hu(math.exp(math.log(crude_or) - 1.96 * crude_se), 2),
+                        "crude_hi95": r_hu(math.exp(math.log(crude_or) + 1.96 * crude_se), 2),
+                    }
             mv_rows.append(rec)
     mv_summary = {}
     for ep_lbl in ("Hard_Composite", "Death", "Anaph_IRR", "Nocebo_Ineff"):
         vals = [r["eps"][ep_lbl] for r in mv_rows if ep_lbl in r["eps"]]
-        ors = [v["or"] for v in vals]
-        n_ni = sum(1 for v in vals if v["non_inferior_125"])
-        n_el = sum(1 for v in vals if v["elevated_gt125"])
+        arors = [v["aror"] for v in vals]
+        crudes = [v["crude_or"] for v in vals]
+        q25, med, q75 = np.percentile(arors, [25, 50, 75])
         mv_summary[ep_lbl] = {
-            "n_specs": len(vals), "median_or": r_hu(float(np.median(ors)), 2),
-            "min_or": r_hu(min(ors), 2), "max_or": r_hu(max(ors), 2),
-            "n_non_inferior_125": int(n_ni), "pct_non_inferior_125": r_hu(100.0 * n_ni / max(1, len(vals)), 1),
-            "n_elevated_gt125": int(n_el),
+            "n_specs": len(vals),
+            "median_aror": r_hu(float(med), 2), "iqr_lo": r_hu(float(q25), 2), "iqr_hi": r_hu(float(q75), 2),
+            "min_aror": r_hu(min(arors), 2), "max_aror": r_hu(max(arors), 2),
+            "median_crude_or": r_hu(float(np.median(crudes)), 2),
+            "min_crude_or": r_hu(min(crudes), 2), "max_crude_or": r_hu(max(crudes), 2),
         }
 
     # 7. Canada Vigilance (Descriptive main + Supp staggered drug-family WLS-HAC) + CT.gov 21 Blinded Oncology RCTs
@@ -1384,10 +1459,10 @@ def main():
     # 8. Dual-Engine R 4.5.3 Cross-Verification (metafor REML+KNHA + WLS-HAC + GLM + EmpNull)
     print("[7/7] Executing independent R 4.5.3 cross-verification engine (metafor 5.2.1 + sandwich)...", flush=True)
     (tmp_r / "r_crosscheck_input.json").write_text(json.dumps(r_input), encoding="utf-8")
-    r_out_p = VER_DIR / "r_crosscheck_p09.json"
+    r_out_p = VER_DIR / "r_crosscheck_results.json"
     env = os.environ.copy()
-    env["R_LIBS_USER"] = os.environ.get("R_LIBS_USER", "")
-    subprocess.run(["/opt/homebrew/bin/Rscript", str(CODE_DIR / "02b_r_crosscheck_p09.R"), str(tmp_r), str(r_out_p)],
+    env["R_LIBS_USER"] = os.environ.get("R_LIBS_USER", str(BASE_DIR / "r_lib"))
+    subprocess.run([os.environ.get("RSCRIPT_BIN", "Rscript"), str(CODE_DIR / "02b_r_crosscheck.R"), str(tmp_r), str(r_out_p)],
                    env=env, check=True)
     r_cross = json.loads(r_out_p.read_text(encoding="utf-8"))
 
@@ -1396,7 +1471,7 @@ def main():
     (VER_DIR / "python_requirements.lock").write_text(pip_freeze, encoding="utf-8")
 
     master = {
-        "article": "Article 55 (P09)",
+        "study": "Blinded Trial Safety Equivalence Versus Spontaneous Pharmacovigilance Reporting Divergence Across Five Oncology Biosimilar Families",
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "cohort_flow": flow,
         "regulatory_counts": {

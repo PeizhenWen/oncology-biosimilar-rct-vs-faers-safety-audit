@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Article 55 (P09) — Unsampled 10-Year openFDA FAERS Downloader (2015-01-01 to 2026-09-30)
+Unsampled 2015-2026 openFDA FAERS Downloader & Strict-Subset INN Traceability Census
   1. Downloads 100% unsampled brand/4-letter-suffix attributed ICSRs across all 5 oncology
      biologic families (biosimilars ~30,296 + matched reference originators ~206,678 = ~236,974 raw)
      using polite 3-thread pagination (limit=500 + gzip + recursive date splitting -> 0 queries hit
      skip=25,000 pagination cap!).
   2. Downloads exact 100% census count tables (via openFDA count= endpoints) for ALL unattributed
      generic INN reports across all 5 families by year, reporter qualification, and key outcomes
-     for exact 4-letter suffix / brand traceability audit & probabilistic INN tipping-point sensitivity!
+     for exact 4-letter suffix / brand traceability audit & strict-subset US-versus-non-US INN traceability audit and deterministic concurrent-era tipping-point sensitivity.
   3. Seals ALL raw data files in _WORK/01_raw_data/ with SHA256SUMS.txt + 1:1 synced
      _WORK/06_verification/raw_data_sha256.json.
 """

@@ -1,0 +1,107 @@
+{
+  "NCT03084237": {
+    "family": "trastuzumab",
+    "timeFrame": "Adverse events were assessed from the date the informed consent form is signed and no later than 30 (+2) days after the last dose, up to 14 months.All-Cause Mortality was assessed up to 36 months.",
+    "description": ""
+  },
+  "NCT02187744": {
+    "family": "trastuzumab",
+    "timeFrame": "Serious adverse events were captured from the beginning of the study drug treatment up to 6 months after the last dose. Treatment emergent adverse events were captured from the beginning of the study drug treatment up to 50 days after the last dose.",
+    "description": "Treatment emergent adverse events were defined as any adverse event that occurred or any preexisting adverse event that worsened within the reporting time frame."
+  },
+  "NCT01989676": {
+    "family": "trastuzumab",
+    "timeFrame": "Adverse events (AEs) and serious AEs (SAEs) which occurred from the time the participant had taken at least 1 dose of study drug and the time of informed consent, respectively, through 70 days after the last dose of study drug (maximum up to 328 weeks)",
+    "description": "All-cause mortality: The total number of deaths occurred during study are reported for all randomized participants, not only for treated participants, and included deaths which occurred beyond 70 days post last study drug dose (i.e. beyond 328 weeks). SAEs and other AEs: Analysis performed on safety population. The safety population included all participants who received at least 1 dose of study drug."
+  },
+  "NCT01901146": {
+    "family": "trastuzumab",
+    "timeFrame": "Neoadjuvant phase: From the first dose of study drug until 30 days after last dose in the neoadjuvant phase or until the start of the adjuvant phase, up to 16 weeks. Adjuvant phase: From the first dose of study drug after surgery until 30 days after last dose; approximately 40 weeks.",
+    "description": "Other Adverse Events summarizes the non-serious occurrences of adverse events that exceed the indicated frequency threshold."
+  },
+  "NCT02472964": {
+    "family": "trastuzumab",
+    "timeFrame": "ICF until 28 days( +/- 7 days) after last dose of IMP per patient. The active reporting period for AEs is from the time the patient receives the first dose until 28 days( +/- 7 days) after last administered dose of IMP per patient. However, SAEs should be reported any time after the active reporting period, when the Investigator becomes aware and the SAE is considered to be reasonably related to the study drug.",
+    "description": "The Investigator is responsible for the detection and documentation of events meeting the criteria and definition of an AE or SAE, as described previously. At each visit, the patient will be allowed time to spontaneously report any issues since the last visit or evaluation.\n\nThe Investigator will then monitor and/or ask about or evaluate AEs using non-leading questions. Any clinically relevant observations made during the visit are also to be considered AEs."
+  },
+  "NCT02149524": {
+    "family": "trastuzumab",
+    "timeFrame": "",
+    "description": ""
+  },
+  "NCT01764022": {
+    "family": "trastuzumab",
+    "timeFrame": "up to 154 days",
+    "description": "Population for safety analysis included patients who received at least one injection of study drug (n=223)."
+  },
+  "NCT01966003": {
+    "family": "bevacizumab",
+    "timeFrame": "19 weeks",
+    "description": "Other Adverse Events summarizes the non-serious occurrences of adverse events that exceed the indicated frequency threshold."
+  },
+  "NCT02364999": {
+    "family": "bevacizumab",
+    "timeFrame": "55 weeks",
+    "description": "The same event may appear as both an AE and a SAE. However, what is presented are distinct events. An event may be categorized as serious in one participant and as non-serious in another participant, or one participant may have experienced both a serious and non-serious event during the study."
+  },
+  "NCT02754882": {
+    "family": "bevacizumab",
+    "timeFrame": "AEs were reported from the time the ICF was signed until the EOT visit, approximately 24 months from study initiation.",
+    "description": "All safety analyses were performed using the Safety Set (SAF). The SAF consisted of all subjects who received the study drug at least once. This analysis set was used for the safety analyses. The subjects were analysed based on the treatment they received.\n\nThere were 4 subjects in Avastin group and 1 subject in SB8 group who had not received any IP or non-IP treatment."
+  },
+  "NCT03296163": {
+    "family": "bevacizumab",
+    "timeFrame": "Throughout the study completion. An average of two years (from the beginning of the study at 06-February-2018 till last patient last visit in 27-February-2020).",
+    "description": "Coded according to Medical Dictionary for Regulatory Activities (version 20.1), and graded on the basis of the US National Cancer Institute's Common Terminology for Adverse Events (version 4.03). Table for \"Other Adverse events\" includes serious and non-serious events.\n\nSix (MB02: 4; EU-approved Avastin: 2) out of the 627 subjects randomized did not received treatment. Therefore, the \"total number of participants at risk\" comprised 621 subjects (MB02: 311 subjects; EU-approved Avastin:310)."
+  },
+  "NCT01763645": {
+    "family": "bevacizumab",
+    "timeFrame": "6 therapy cycles",
+    "description": "The safety analysis included all subjects who received at least one dose of BCD-021 or Avastin® (n = 343)."
+  },
+  "NCT03676192": {
+    "family": "bevacizumab",
+    "timeFrame": "Adverse events were assessed from the date the informed consent form is signed until up to 28 days from last dose of study drug, regardless of the relationship to the study drug, regardless of the relationship to the study drug.",
+    "description": "Three patients who were randomized to Avastin treatment group were analyzed under the CT-P16 treatment group since the patients incorrectly received CT-P16 during the treatment period."
+  },
+  "NCT01419665": {
+    "family": "rituximab",
+    "timeFrame": "On treatment AE, SAE and deaths were collected from the start of treatment up to 30/90 days after study drug discontinuation (30 days for combination phase and 90 for maintenance/open label phase), for a maximum duration of 30 months (treatment duration ranged from 90 to 782 days)",
+    "description": "Safety follow-up (treatment emergent AE/SAEs): after discontinuation of study treatment, all subjects were followed for safety for 30 days for combination phase and 90 for maintenance/open label phase."
+  },
+  "NCT02213263": {
+    "family": "rituximab",
+    "timeFrame": "Baseline up to end of study (up to 52 weeks)",
+    "description": "Same event may appear as both an adverse event (AE) and serious adverse event (SAE). However, what is presented are distinct events. An event may be categorized as serious in one participant and as non-serious in another, or a participant may have experienced both a serious and non-serious event. Analysis was performed on safety population."
+  },
+  "NCT02747043": {
+    "family": "rituximab",
+    "timeFrame": "Day 1 to 28 weeks",
+    "description": "Other Adverse Events summarizes the non-serious occurrences of adverse events that exceed the indicated frequency threshold."
+  },
+  "NCT02162771": {
+    "family": "rituximab",
+    "timeFrame": "Adverse events (AEs) and Serious adverse events (SAEs) were to be collected from the date the ICF was signed until up to 30 days from last dose of the study drug, regardless of relationship to the study drug (a median follow up of 39.9 months).",
+    "description": "All TESAEs and non-serious AEs reported for more than 5% of the patients in either treatment group were summarized for the safety population. Safety population consisted of all patients who received at least 1 dose of the study drug (CT-P10 or Rituxan). Grading for severity and terminology of AEs were described according to the CTCAE Version 4.0."
+  },
+  "NCT02260804": {
+    "family": "rituximab",
+    "timeFrame": "Adverse events (AEs) and Serious adverse events (SAEs) were to be collected from the date the ICF was signed until up to 30 days from the last dose of the study drug, regardless of the relationship to the study drug. data from the overall study period (median follow-up of 29.2 months) are presented.",
+    "description": ""
+  },
+  "NCT01735175": {
+    "family": "pegfilgrastim",
+    "timeFrame": "Patients were followed for a 6-month safety period from the last administration of pegfilgrastim.",
+    "description": "If not otherwise specified, only treatment-emergent adverse event (TEAEs) (i.e. AEs with a date of onset on or after the date of the first administration of chemotherapy and not later than 30 days after the last dose of chemotherapy) and post-TEAEs (i.e. AEs with a date of onset after the time point of 30 days after the last chemotherapy administration) are reported. SAF set = safety analysis set was used"
+  },
+  "NCT01516736": {
+    "family": "pegfilgrastim",
+    "timeFrame": "Patients were followed for a 4-week safety period from the last administration of pegfilgrastim.",
+    "description": "Severity of treatment-emergent adverse events (TEAEs) was captured by CTCAE (Common Toxicology Criteria for Adverse Events) grading. SAF set = safety analysis set was used"
+  },
+  "NCT01519700": {
+    "family": "filgrastim",
+    "timeFrame": "",
+    "description": ""
+  }
+}

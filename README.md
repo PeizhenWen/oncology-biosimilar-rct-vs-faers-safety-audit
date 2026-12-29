@@ -1,4 +1,4 @@
-# Blinded Trial Safety Equivalence Versus Spontaneous Pharmacovigilance Reporting Divergence Across Five Oncology Biosimilar Families: A Multi-National Audit
+# Mortality in Blinded Trials and Postmarketing Death Reports for Oncology Biosimilars and Reference Products
 
 Reproducible Python (3.10) and R (4.5.3) analysis pipelines, dual-engine statistical cross-verification routines (75 core parity checks), sensitivity audit scripts, publication figure generators, and frozen aggregate summary datasets comparing blinded oncology Phase III randomized controlled trial (RCT) safety equivalence against brand/suffix-attributed spontaneous pharmacovigilance reports across five oncology biologic families (trastuzumab, bevacizumab, rituximab, pegfilgrastim, and filgrastim; 2015–2026).
 

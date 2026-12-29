@@ -12,16 +12,16 @@
     "sha256": "5217d7cead0f9f3434e7382479089846a4f245dcac98e1c6a52daffce77dc08d"
   },
   "code/02_analyze_biosimilars.py": {
-    "size_bytes": 82351,
-    "sha256": "8c884dae46b116bc5e7a88f4aff989c55766688e7f886e1f5f78d384ffa8e2c4"
+    "size_bytes": 82394,
+    "sha256": "3a270daa925e61746037ef6d2518d4c63e1dd185fa5e64b8f2cbc8f73954af01"
   },
   "code/02b_r_crosscheck.R": {
     "size_bytes": 7477,
     "sha256": "0887cd6c9b0714029e8ef4d6bdac3f8d652fa7b745ca8135789afb631cbd6315"
   },
   "code/03_sensitivity_audits.py": {
-    "size_bytes": 64587,
-    "sha256": "87b985623a4080f2a04906c0ba401b70163d70e1ce0047aa8883019264c17564"
+    "size_bytes": 64669,
+    "sha256": "d301d7d2a260d8f9b11dbf2f411e86a3fa46290d2816307193f76810669f031e"
   },
   "code/04_make_figures.py": {
     "size_bytes": 30548,

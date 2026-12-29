@@ -14,7 +14,7 @@ results/sensitivity_audits_results.json:
      - Trastuzumab & rituximab CT.gov RCT IRR/hypersensitivity pooling
      - Cochrane RoB-2 domain-level risk-of-bias summary across all 21 blinded RCTs
   2. FAERS sensitivities:
-     - Exact curation flow (464,992 strict-subset INN -> 216,592 brand/suffix -> 236,974 raw -> 73,331 rows / 72,084 cases)
+     - Exact curation flow (parallel 464,992 strict-subset INN census [216,592 brand/suffix vs 248,400 bare-INN] and separate 10-stream medicinalproduct retrieval 236,974 raw -> 73,331 rows / 72,084 cases)
      - Stabilized Inverse-Probability-of-Attribution Weighting (IPAW) with exact Horvitz-Thompson cluster-robust sandwich SEs
      - 4-category reporter model (HCP / Consumer / Lawyer / Unspecified) + standalone Lawyer stratum (n=2,133)
      - Dual-restricted (HCP-Only + Serious-Only) Fatal-With-Clinical-AE across all 5 families

@@ -455,7 +455,7 @@ def fit_tost_glm(df_sub, y_col, return_df_for_r=False, include_family_fe=False):
 
 
 def fit_nocebo_interaction(df_sub, y_col, return_df_for_r=False):
-    """Decompose Biosimilar x Consumer interaction with family FE when pooled: NDI = aOR_consumer / aOR_MD_HP."""
+    """Decompose Biosimilar x non-HCP interaction with family FE when pooled: RCDI = aOR_nonHCP / aOR_HCP."""
     d = df_sub.copy()
     d["consumer"] = (1 - d["hcp"]).astype(int)
     d["bio_x_cons"] = (d["bio"] * d["consumer"]).astype(int)
@@ -939,12 +939,12 @@ def analyze_canada_vigilance():
 
 
 def analyze_ctgov_rcts():
-    """Audited 21 double-blind oncology Phase III biosimilar-vs-originator RCTs:
+    """Audited 21 blinded (15 quadruple-, 5 double-, 1 triple-blind) oncology Phase III biosimilar-vs-originator RCTs:
     - REML + KNHA meta-analysis for BOTH log RR (equivalence [0.80, 1.25]) and ARD (equivalence +/-3.0 pp).
     - Separate all-cause mortality analysis using strictly reported deathsNumAffected / deathsNumAtRisk:
       missing deaths are strictly NA (NEVER defaulted to 0 and NEVER divided by seriousNumAtRisk!).
     """
-    print("[6/7] Pooling 21 audited double-blind oncology Phase III RCTs (REML+KNHA log RR & ARD; strict deathsNumAtRisk)...", flush=True)
+    print("[6/7] Pooling 21 audited blinded oncology Phase III RCTs (REML+KNHA log RR & ARD; strict deathsNumAtRisk)...", flush=True)
     rct_data = json.loads((VAL_DIR / "ctgov_pivotal_headtohead_rcts.json").read_text(encoding="utf-8"))
     excluded_ncts = {
         "NCT04268771": "Non-oncology indication (Rheumatoid Arthritis, n=140)",
@@ -1279,8 +1279,8 @@ def main():
             tost_pooled_5fam[ep_k] = dl
             r_input["dl_specs"][f"FAERS_{ep_k}"] = {"yi": dl["yi"], "sei": dl["sei"], "py_est": dl["est_exact"]}
 
-    # 2. Nocebo-Switch Bias Deconvolution (Consumer vs MD/HP Interaction)
-    print("[3/7] Running Consumer vs MD/HP Nocebo Divergence Index (NDI) deconvolution...", flush=True)
+    # 2. Reporter-Channel Divergence Deconvolution (non-HCP vs HCP Interaction)
+    print("[3/7] Running non-HCP vs HCP Reporter-Channel Divergence Index (RCDI) deconvolution...", flush=True)
     nocebo_deconv = {"pooled_5fam": {}, "by_family": {}}
     for ep_lbl, yc in [("Nocebo_Ineff", "y_nocebo"), ("Subj_Symptom", "y_symp"), ("Hard_Composite", "y_hard_comp"), ("Death", "death"), ("Anaph_IRR", "y_anaph"), ("Organ_Hard", "y_organ")]:
         res_n, rdf = fit_nocebo_interaction(df_prim, yc, return_df_for_r=True)
